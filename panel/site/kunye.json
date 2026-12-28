@@ -1,8 +1,8 @@
 {
-  "ad": "OaRist",
-  "unvan": "",
-  "linkedin": "",
+  "ad": "Erman Ergeç",
+  "unvan": "Yapay Zeka Eğitmeni",
+  "linkedin": "https://www.linkedin.com/in/ermanergec",
   "github": "https://github.com/OaRist/istanbul-mobilite-veri-platformu",
-  "hata": "",
-  "karar": ""
+  "hata": "Gece raporu hiç hata vermiyordu ama sayılar yanlıştı. Yolculukları toplamam gerekirken yolcu sayısını toplamışım. Rapordaki toplamı kaynaktakiyle karşılaştıran testi çalıştırınca fark ettim, tek satırı düzeltince sayılar tuttu.",
+  "karar": "Köprü raporunu belli bir saate kurmadım. Okuduğu tablolar hazır olunca çalışıyor, veri gecikirse o da bekliyor. Saate bağlasaydım, gece işi uzadığında rapor eksik sayılarla çıkabilirdi."
 }
