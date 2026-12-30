@@ -16,7 +16,7 @@ concurrency:                  # arka arkaya iki gönderimde ikincisi birincinin 
 
 jobs:
   denetim:
-    runs-on: ubuntu-latest    # GitHub'ın geçici makinesi; iş bitince silinir
+    runs-on: ubuntu-24.04    # GitHub'ın geçici makinesi; iş bitince silinir
     steps:
       - name: Depoyu al
         uses: actions/checkout@v7
@@ -35,7 +35,7 @@ jobs:
 
   yayin:
     needs: denetim            # denetim geçmezse bu iş hiç başlamaz
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.pages.outputs.page_url }}
