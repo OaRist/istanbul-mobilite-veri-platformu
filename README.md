@@ -4,7 +4,7 @@
 
 Bu paneli, hattının ne zaman sakin olduğunu ya da köprülerin hangi saatlerde yoğunlaştığını merak eden herkes açıp bakabilsin diye kurdum.
 
-**Canlı panel:** https://oarist.github.io/istanbul-mobilite-veri-platformu/
+[İstanbul’un 24 saati](https://istanbul.oarist.com/) · [Trafik atlası](https://istanbul.oarist.com/?tasarim=atlas) · [English](https://istanbul.oarist.com/?lang=en)
 
 Hazırlayan: [Erman Ergeç](https://www.linkedin.com/in/ermanergec), Yapay Zeka Eğitmeni
 
@@ -30,7 +30,7 @@ flowchart LR
     K -. "sayı tutmazsa" .-> U["Telegram uyarısı<br>ve runbook"]
 ```
 
-Tabloların tek tek yolu panelin [Nasıl Yapıldı](https://oarist.github.io/istanbul-mobilite-veri-platformu/nasil.html#mimari) sayfasında.
+Tabloların tek tek yolu panelin [Nasıl Yapıldı](https://istanbul.oarist.com/nasil.html#mimari) sayfasında.
 
 | Katman | Araç |
 |---|---|
@@ -63,4 +63,4 @@ Köprü raporunu belli bir saate kurmadım. Okuduğu tablolar hazır olunca çal
 
 Kaynak: İstanbul Büyükşehir Belediyesi Açık Veri Portalı (data.ibb.gov.tr), İBB Açık Veri Lisansı. Veri eğitim için yeniden düzenlendi.
 
-Bu platform Tech Istanbul Data Engineering Bootcamp'in bitirme projesi olarak kuruldu.
+Bu siteyi Tech Istanbul Data Engineering Bootcamp katılımcılarına bitirme projesi örneği olarak hazırladım. [Eğitim şablonu](https://github.com/veri-muhendisligi-bootcamp/istanbul-mobilite-veri-platformu)

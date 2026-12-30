@@ -29,7 +29,7 @@ function el(ad, ozellik = {}, ...icerik) {
 
 const github = (() => {    // GitHub Pages adresinden depo adresi: ad.github.io/depo -> github.com/ad/depo
   const [ad] = location.hostname.split("."), depo = location.pathname.split("/")[1];
-  return location.hostname.endsWith(".github.io") ? `https://github.com/${ad}/${depo}` : "";
+  return location.hostname.endsWith(".github.io") ? `https://github.com/${ad}/${depo}` : "https://github.com/OaRist/istanbul-mobilite-veri-platformu";
 })();
 
 function cerceve() {

@@ -1,0 +1,96 @@
+/* Preserve the layout and the original still images before decoding. */
+.rails{position:relative;width:min(100%,38rem);isolation:isolate}
+.rails .streetcar{width:100%;height:auto}
+.rails:is(.layered):not(.still-art){mix-blend-mode:multiply}
+.layered:not(.still-art)>img,.layered:not(.still-art) #moon-disc image{visibility:hidden}
+.still-art :is(.shore-plate,.lit-disc,.seagull,.crossing,.ripple,.tram-street,.tram-ride){display:none}
+.shore-plate,.crossing,.swell,.seagull,.bank,.plume,.ripple,.tram-street,.tram-ride{position:absolute;pointer-events:none}
+.shore-plate,.swell,.bank,.plume,.tram-street,.layered :is(.swell,.plume,.ripple,.tram-ride)>svg{display:block;inset:0;width:100%;height:100%}
+.shore-plate,.seagull,.hull-ink{mix-blend-mode:multiply;filter:contrast(1.18) brightness(1.14) saturate(.96);transition:filter .45s}
+html:is([data-sky=blue],[data-sky=night]) :is(.shore-plate,.seagull,.hull-ink){filter:contrast(1.04) brightness(1.34) saturate(.65)}
+.boat-tint{fill:#24678a;mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+html[data-sky=night] .boat-tint{opacity:.24}
+html[data-sky=blue] .boat-tint{fill:#ffb674;opacity:.075}
+.coast .swell{transform-origin:48% 86%}
+.crossing{animation:cross 21s cubic-bezier(.21,.4,.39,1) both}
+.swell{animation:rolling 7.6s ease-in-out infinite}
+@keyframes cross{from{transform:translate3d(0,0,0)}to{transform:translate3d(-4.55%,0,0)}}
+@keyframes rolling{
+  0%,100%{transform:translate3d(0,0,0) rotate(-.05deg)}
+  26%{transform:translate3d(0,-.55%,0) rotate(.17deg)}
+  53%{transform:translate3d(0,.3%,0) rotate(-.12deg)}
+  74%{transform:translate3d(0,-.31%,0) rotate(.04deg)}
+  91%{transform:translate3d(0,.09%,0) rotate(-.04deg)}
+}
+.water-ink{fill:#8bdbdf}
+.ripple{animation:little-wave 4.4s linear infinite}
+.r1{animation:near-wave 5.8s linear -2.7s infinite}
+.r2{animation:wash-foam 3.3s linear -.7s infinite}
+.r2 svg{fill:#fff3d6}
+html:is([data-sky=blue],[data-sky=night]) .ripple svg{opacity:.48}
+@keyframes little-wave{
+  0%{transform:translate3d(-.65%,1%,0);opacity:0}
+  45%{transform:translate3d(.05%,-1.5%,0);opacity:.5}
+  100%{transform:translate3d(.9%,.7%,0);opacity:0}
+}
+@keyframes near-wave{
+  0%{transform:translate3d(-1%,2%,0);opacity:0}
+  44%{transform:translate3d(-.1%,-1.8%,0);opacity:.58}
+  100%{transform:translate3d(1.2%,2%,0);opacity:0}
+}
+@keyframes wash-foam{
+  0%{transform:translate3d(-2.1%,2.4%,0);opacity:0}
+  38%{transform:translate3d(-1.15%,-2.5%,0);opacity:.73}
+  100%{transform:translate3d(.45%,1.8%,0);opacity:0}
+}
+
+.seagull{animation:soar var(--glide) cubic-bezier(.19,.45,.41,1) both}
+.gull-0{--flight:-43%;--rise:10%}
+.gull-1{--flight:-59%;--rise:-23%}
+.gull-2{--flight:-71%;--rise:18%}
+.bank{animation:bank 9s ease-in-out var(--offset) infinite}
+.far{animation:far-wing var(--beat) ease-in-out var(--offset) infinite}
+.near{animation:near-wing var(--beat) ease-in-out var(--offset) infinite}
+@keyframes soar{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--flight),var(--rise),0)}}
+@keyframes bank{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  25%{transform:translate3d(-1%,-5%,0) rotate(1.5deg)}
+  62%{transform:translate3d(-2%,3%,0) rotate(-2deg)}
+  82%{transform:translate3d(0,1%,0) rotate(-1deg)}
+}
+@keyframes far-wing{
+  0%,100%{transform:rotate(0)}
+  14%{transform:rotate(5deg)}
+  24%{transform:rotate(-9deg)}
+  38%{transform:rotate(3deg)}
+  50%{transform:rotate(-4deg)}
+  66%{transform:rotate(1deg)}
+}
+@keyframes near-wing{
+  0%,100%{transform:rotate(0)}
+  13%{transform:rotate(-6deg)}
+  23%{transform:rotate(12deg)}
+  37%{transform:rotate(-4deg)}
+  49%{transform:rotate(7deg)}
+  65%{transform:rotate(-1deg)}
+}
+
+/* Perspective centre = intersection of wire and rail, outside the picture. */
+.tram-ride{left:36.56025%;top:6.18047%;width:46.34398%;height:87.14462%;transform-origin:-128.89% 68.23%;animation:approach 11.2s cubic-bezier(.22,.18,.25,1) both}
+@keyframes approach{from{transform:scale(1)}to{transform:scale(1.045)}}
+.layered:not(.in-view) :is(.crossing,.seagull,.tram-ride){animation:none}
+.layered:not(.moving) :is(.swell,.seagull,.bank,.plume,.crossing,.ripple,.tram-ride){animation-play-state:paused}
+
+.art-control{position:absolute;right:1rem;bottom:.85rem;display:grid;place-items:center;width:2.3rem;height:2.3rem;color:#fff;background:#082c40d9;border:1px solid #ffffff8c;border-radius:50%;z-index:1;opacity:.65;transition:opacity .18s}
+.rails .art-control{bottom:0;right:0;color:#123e50;background:#f6fafb;border-color:#72919e}
+.art-control[hidden]{display:none}
+.art-control:hover,.art-control:focus-visible{opacity:1}
+@media(hover:hover){.art-control{opacity:0}.cover:hover .art-control,.rails:hover .art-control{opacity:.65}.cover .art-control:is(:hover,:focus-visible),.rails .art-control:is(:hover,:focus-visible){opacity:1}}
+@media(max-width:760px){.art-control{width:2.1rem;height:2.1rem;bottom:.48rem;right:.6rem}.cover .art-control{bottom:calc(min(58.4vw,355px) + 4.85rem);right:var(--edge);color:var(--scene);background:transparent;border-color:color-mix(in srgb,var(--scene),transparent 60%)}}
+@media(prefers-reduced-motion:reduce){.art-control{display:none}}
+
+/* Feather the trailing wake into open water. Keep the top fade static. */
+.ferry-print{mask-image:linear-gradient(90deg,#000 91.5%,transparent 100%)}
+.coast.layered:not(.still-art){mask-image:none}
+.coast.layered:not(.still-art)::after{content:'';position:absolute;inset:0 0 auto;height:11%;background:linear-gradient(var(--sky),transparent);pointer-events:none}
+@media(max-width:760px){.coast.layered:not(.still-art)::after{height:15%}}
