@@ -252,7 +252,7 @@ def panel():
 
 def main():
     os.chdir(KOK)
-    ortam = "denetim ortamı (GitHub'ın makinesi, örnek veri)" if GITHUB else "geliştirme ortamı (lake.dev_gold, gerçek veri)"
+    ortam = "denetim ortamı (geçici veritabanı, örnek veri)" if GITHUB else "geliştirme ortamı (lake.dev_gold, gerçek veri)"
     print(f"Denetim · {ortam}\n", flush=True)
     adimlar = [("Gizli bilgi", gizli_bilgi), ("Python dosyaları", python_dosyalari), ("dbt modelleri", dbt_modelleri),
                ("Panel", panel)]

@@ -1,6 +1,7 @@
 # İstanbul Mobilite Veri Platformu
 
-[![Yayın](https://github.com/OaRist/istanbul-mobilite-veri-platformu/actions/workflows/yayin.yml/badge.svg)](https://github.com/OaRist/istanbul-mobilite-veri-platformu/actions/workflows/yayin.yml)
+[![Netlify](https://api.netlify.com/api/v1/badges/b326a110-7f77-4d5a-bc45-387b56302da9/deploy-status)](https://istanbul.oarist.com/)
+[![GitHub Pages](https://github.com/OaRist/istanbul-mobilite-veri-platformu/actions/workflows/yayin.yml/badge.svg)](https://github.com/OaRist/istanbul-mobilite-veri-platformu/actions/workflows/yayin.yml)
 
 Bu paneli, hattının ne zaman sakin olduğunu ya da köprülerin hangi saatlerde yoğunlaştığını merak eden herkes açıp bakabilsin diye kurdum.
 
@@ -25,8 +26,9 @@ flowchart LR
     B --> K{"Kalite<br>sayılar tutuyor mu?"}
     K --> S[("Silver<br>temiz, tekil")]
     S --> G[("Gold<br>sorulara hazır")]
-    G --> D{"Denetim<br>testler, GitHub Actions"}
-    D --> W["Canlı panel<br>GitHub Pages"]
+    G --> D["Panel dosyaları<br>main"]
+    D --> N["Netlify denetimi"] --> W["istanbul.oarist.com"]
+    D --> A["GitHub Actions denetimi"] --> P["GitHub Pages"]
     K -. "sayı tutmazsa" .-> U["Telegram uyarısı<br>ve runbook"]
 ```
 
@@ -38,7 +40,11 @@ Tabloların tek tek yolu panelin [Nasıl Yapıldı](https://istanbul.oarist.com/
 | İşleme | DuckDB, dbt, Apache Spark |
 | Olay akışı | Apache Kafka, Spark Structured Streaming |
 | Orkestrasyon | Apache Airflow 3 |
-| Denetim ve yayın | dbt testleri, GitHub Actions, GitHub Pages |
+| Denetim ve yayın | dbt, Netlify, GitHub Actions, GitHub Pages |
+
+## Yayın
+
+`main` dalına bir değişiklik gönderildiğinde [Netlify](netlify.toml) ve [GitHub Actions](.github/workflows/yayin.yml) ayrı ayrı `bash panel/denetle.sh` komutunu çalıştırır. Her biri kendi denetimi geçince `panel/site` klasörünü yayımlar. Böylece GitHub Pages sırasını beklerken [istanbul.oarist.com](https://istanbul.oarist.com/) güncellenebilir.
 
 ## Beni En Çok Uğraştıran
 

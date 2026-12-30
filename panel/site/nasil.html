@@ -202,7 +202,7 @@
             <tr><td>Apache Spark</td><td id="spark-isi"></td><td>Veri büyürse aynı SQL birden çok makineye dağıtılabilir.</td></tr>
             <tr><td>Apache Airflow</td><td>Gece akışını yürütür: indirme, denetim, temizlik, rapor, yayın.</td><td>Duran adımı yeniden dener. Yine olmazsa zinciri durdurur ve haber verir; eksik veriyle rapor kurulmaz.</td></tr>
             <tr id="akis-araci"><td>Apache Kafka, Spark Structured Streaming</td><td>Turnike olaylarını geldikçe okur, beşer dakikalık pencerelerde sayar.</td><td>İki kez gelen olayı bir kez sayar, geç geleni bekler; iş yeniden başlarsa kaldığı yerden sürer.</td></tr>
-            <tr><td>GitHub Actions, GitHub Pages</td><td>Her değişiklikte denetimi çalıştırır, geçerse paneli yayımlar.</td><td>Denetimden geçmeyen değişiklik yayına çıkamaz.</td></tr>
+            <tr><td>Netlify ve GitHub Actions</td><td>Netlify paneli istanbul.oarist.com’da, GitHub Actions ise GitHub Pages’te yayımlar.</td><td>İkisi de aynı testleri ayrı ayrı çalıştırır. Bir test başarısız olursa o sitede önceki sürüm kalır.</td></tr>
           </tbody>
         </table>
       </section>

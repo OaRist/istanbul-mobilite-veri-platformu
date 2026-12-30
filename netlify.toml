@@ -1,2 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   publish = "panel/site"
+  command = """
+    set -e
+    ortam="$(mktemp -d)"
+    python3 -m venv "$ortam"
+    . "$ortam/bin/activate"
+    python -m pip install --quiet -r panel/gereksinimler.txt
+    bash panel/denetle.sh
+  """
