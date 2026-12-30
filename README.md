@@ -5,7 +5,7 @@
 
 Bu paneli, hattının ne zaman sakin olduğunu ya da köprülerin hangi saatlerde yoğunlaştığını merak eden herkes açıp bakabilsin diye kurdum.
 
-[İstanbul’un 24 saati](https://istanbul.oarist.com/) · [Trafik atlası](https://istanbul.oarist.com/?tasarim=atlas) · [English](https://istanbul.oarist.com/?lang=en)
+[İstanbul’un 24 saati](https://istanbul.oarist.com/) · [Trafik atlası](https://istanbul.oarist.com/?tasarim=atlas) · [English](https://istanbul.oarist.com/en.html)
 
 Hazırlayan: [Erman Ergeç](https://www.linkedin.com/in/ermanergec), Yapay Zeka Eğitmeni
 

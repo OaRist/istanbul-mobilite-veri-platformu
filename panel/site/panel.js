@@ -1,9 +1,8 @@
 
 'use strict'
 const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)]
-const q=new URLSearchParams(location.search), atlas=q.get('tasarim')==='atlas',en=q.get('lang')==='en',tr=(a,b)=>en?b:a
-document.documentElement.lang=en?'en':'tr'
-const home='?tasarim=vapur'+(en?'&lang=en':''),mapLink='?tasarim=atlas'+(en?'&lang=en':'')
+const q=new URLSearchParams(location.search), atlas=q.get('tasarim')==='atlas',en=document.documentElement.lang==='en',tr=(a,b)=>en?b:a
+const home='?tasarim=vapur',mapLink='?tasarim=atlas'
 const repo='https://github.com/OaRist/istanbul-mobilite-veri-platformu',personal='https://www.linkedin.com/in/ermanergec'
 const ns=new Intl.NumberFormat(tr('tr-TR','en-GB'),{maximumFractionDigits:1}),fmt=n=>n==null?'—':ns.format(n),hh=h=>String(h%24).padStart(2,'0'),time=h=>hh(h)+tr('.00',':00')
 const last=h=>time(h)+'–'+time(h+1),total=a=>a.reduce((v,w)=>v+w,0),peak=a=>a.indexOf(Math.max(...a)),low=a=>a.indexOf(Math.min(...a))
@@ -220,10 +219,9 @@ function footer(){return `<footer><div class="wrap"><div class="topline">${logo(
   <div class="foot"><span>${tr('Kaynak','Source')} · <a ${ext} href="https://data.ibb.gov.tr/">${tr('İBB Açık Veri Portalı','İBB Open Data Portal')}</a> · ${tr('İBB Açık Veri Lisansı','İBB Open Data Licence')}</span><span>${tr('Tüm ölçümler 2024’e ait.','All readings are from 2024.')}</span></div></div></footer>`}
 function langLinks(){
   $$('[data-locale]').forEach(el=>{
-    let u=new URL(location.href)
-    if(el.dataset.locale==='EN')u.searchParams.set('lang','en')
-    else u.searchParams.delete('lang')
-    el.href=u.href
+    const u=new URL(location.href)
+    u.searchParams.delete('lang')
+    el.href=new URL((el.dataset.locale==='EN'?'en.html':'./')+u.search+u.hash,u).href
   })
 }
 document.title=(atlas?tr('Trafik atlası','Traffic atlas'):tr('İstanbul’un 24 saati','24 hours in Istanbul'))+' · '+tr('İstanbul Mobilite Veri Platformu','Istanbul Mobility Data Platform')
