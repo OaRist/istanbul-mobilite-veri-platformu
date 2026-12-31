@@ -1,13 +1,20 @@
 # İstanbul Mobilite Veri Platformu
 
-[![Netlify](https://api.netlify.com/api/v1/badges/b326a110-7f77-4d5a-bc45-387b56302da9/deploy-status)](https://istanbul.oarist.com/)
-[![GitHub Pages](https://github.com/OaRist/istanbul-mobilite-veri-platformu/actions/workflows/yayin.yml/badge.svg)](https://github.com/OaRist/istanbul-mobilite-veri-platformu/actions/workflows/yayin.yml)
+[![Yayın](https://github.com/OaRist/istanbul-mobilite-veri-platformu/actions/workflows/yayin.yml/badge.svg)](https://github.com/OaRist/istanbul-mobilite-veri-platformu/actions/workflows/yayin.yml)
 
-Bu paneli, hattının ne zaman sakin olduğunu ya da köprülerin hangi saatlerde yoğunlaştığını merak eden herkes açıp bakabilsin diye kurdum.
+İstanbul Büyükşehir Belediyesi'nin teknoloji merkezi Tech Istanbul'da verdiğim Data Engineering Bootcamp eğitiminde, belediyenin resmi ulaşım verisiyle çalışan bir veri platformunu katılımcılarla birlikte sıfırdan kurduk. Bu depo, eğitim için örnek olarak hazırladığım sürümü içeriyor.
+
+Platform, toplu ulaşım ve trafik kayıtlarını kaynağından alıp otomatik olarak işliyor, bir aksaklık olduğunda durup haber veriyor ve sonucu herkesin anlayabileceği bir siteye dönüştürüyor. Şirketlerde bir veri ekibinin üstlendiği bu işi katılımcılar, verinin toplanmasından sitenin hazırlanmasına kadar kendileri yürüttü.
 
 [İstanbul’un 24 saati](https://istanbul.oarist.com/) · [Trafik atlası](https://istanbul.oarist.com/?tasarim=atlas) · [English](https://istanbul.oarist.com/en.html)
 
-Hazırlayan: [Erman Ergeç](https://www.linkedin.com/in/ermanergec), Yapay Zeka Eğitmeni
+Hazırlayan: [Erman Ergeç](https://www.linkedin.com/in/ermanergec), OaRist Kurucusu ve Yapay Zeka Eğitmeni
+
+## Eğitim
+
+- Toplam 40 saat süren 10 oturum, baştan sona bu platformun üzerine kuruldu.
+- Kafka, Spark, Iceberg, dbt ve Airflow gibi sektörün kullandığı araçlar, platformun her birine ihtiyaç duyduğu noktada devreye girdi.
+- Bitirme projesinde her katılımcı platformunu kendi adıyla yayımlıyor ve iş görüşmesinde açıp gösterebileceği çalışan bir ürünle ayrılıyor.
 
 ## Neler Var
 
@@ -26,9 +33,8 @@ flowchart LR
     B --> K{"Kalite<br>sayılar tutuyor mu?"}
     K --> S[("Silver<br>temiz, tekil")]
     S --> G[("Gold<br>sorulara hazır")]
-    G --> D["Panel dosyaları<br>main"]
-    D --> N["Netlify denetimi"] --> W["istanbul.oarist.com"]
-    D --> A["GitHub Actions denetimi"] --> P["GitHub Pages"]
+    G --> D{"Denetim<br>testler, GitHub Actions"}
+    D --> W["istanbul.oarist.com<br>GitHub Pages"]
     K -. "sayı tutmazsa" .-> U["Telegram uyarısı<br>ve runbook"]
 ```
 
@@ -40,19 +46,19 @@ Tabloların tek tek yolu panelin [Nasıl Yapıldı](https://istanbul.oarist.com/
 | İşleme | DuckDB, dbt, Apache Spark |
 | Olay akışı | Apache Kafka, Spark Structured Streaming |
 | Orkestrasyon | Apache Airflow 3 |
-| Denetim ve yayın | dbt, Netlify, GitHub Actions, GitHub Pages |
+| Denetim ve yayın | dbt testleri, GitHub Actions, GitHub Pages |
 
 ## Yayın
 
-`main` dalına bir değişiklik gönderildiğinde [Netlify](netlify.toml) ve [GitHub Actions](.github/workflows/yayin.yml) ayrı ayrı `bash panel/denetle.sh` komutunu çalıştırır. Her biri kendi denetimi geçince `panel/site` klasörünü yayımlar. Böylece GitHub Pages sırasını beklerken [istanbul.oarist.com](https://istanbul.oarist.com/) güncellenebilir.
+`main` dalına bir değişiklik gönderildiğinde [GitHub Actions](.github/workflows/yayin.yml) `bash panel/denetle.sh` komutunu çalıştırır. Bütün denetimler geçerse `panel/site` klasörü [istanbul.oarist.com](https://istanbul.oarist.com/) adresinde yayımlanır, geçmezse önceki sürüm yayında kalır.
 
-## Beni En Çok Uğraştıran
+## Denetimin Yakaladığı Hata
 
-Gece raporu hiç hata vermiyordu ama sayılar yanlıştı. Yolculukları toplamam gerekirken yolcu sayısını toplamışım. Rapordaki toplamı kaynaktakiyle karşılaştıran testi çalıştırınca fark ettim, tek satırı düzeltince sayılar tuttu.
+Gece raporu hiçbir uyarı vermeden çalışıyor, ancak toplamı kaynakla tutmuyordu. Toplamları karşılaştıran test, yolculuk sayısı yerine yolcu sayısının toplandığını ortaya çıkardı ve rapor yayına çıkmadan düzeltildi.
 
-## Verdiğim Bir Karar
+## Bir Tasarım Kararı
 
-Köprü raporunu belli bir saate kurmadım. Okuduğu tablolar hazır olunca çalışıyor, veri gecikirse o da bekliyor. Saate bağlasaydım, gece işi uzadığında rapor eksik sayılarla çıkabilirdi.
+Köprü raporu belirli bir saate değil, okuduğu tabloların hazır olmasına bağlı çalışıyor. Gece işi uzadığında rapor eksik sayılarla çıkmak yerine veriyi bekliyor.
 
 ## Nereden Başlanır
 
@@ -69,4 +75,4 @@ Köprü raporunu belli bir saate kurmadım. Okuduğu tablolar hazır olunca çal
 
 Kaynak: İstanbul Büyükşehir Belediyesi Açık Veri Portalı (data.ibb.gov.tr), İBB Açık Veri Lisansı. Veri eğitim için yeniden düzenlendi.
 
-Bu siteyi Tech Istanbul Data Engineering Bootcamp katılımcılarına bitirme projesi örneği olarak hazırladım. [Eğitim şablonu](https://github.com/veri-muhendisligi-bootcamp/istanbul-mobilite-veri-platformu)
+Katılımcıların kullandığı başlangıç deposu: [Eğitim şablonu](https://github.com/veri-muhendisligi-bootcamp/istanbul-mobilite-veri-platformu)
