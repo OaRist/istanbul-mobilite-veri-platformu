@@ -7,7 +7,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const coast = document.querySelector('.coast')
   const rails = document.querySelector('.rails')
-  if (!coast || !rails) return
+  if (!coast && !rails) return
 
   const ocean = '0 0 2172 724'
   const street = '0 0 1942 809'
@@ -166,7 +166,7 @@
 
   // No frame loop. Animate only transforms and opacity, and stop all clocks
   // when the illustration is outside the viewport or its tab is hidden.
-  const scenes = [coast,rails]
+  const scenes = [coast,rails].filter(Boolean)
   const visible = new Set()
   const loaded = new Set()
   let paused = false

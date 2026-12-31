@@ -1,14 +1,14 @@
 // Bütün sayfaların ortak betiği: üst menü, alt bilgi, sayı ve saat yazımı, hat arama kutusu, çizgi ve çubuk grafikler.
 "use strict";
 
-const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-const RENK = { rayli: "#1f62d8", karayolu: "#ee5a24", deniz: "#0b8f86", gri: "#a3a9ba", lacivert: "#161c4e" };
-const KOYU = { "#ee5a24": "#c8430f", "#0b8f86": "#07665f", "#a3a9ba": "#59617a", "#c3cbe0": "#59617a" };    // açık renkli çizginin yazısı, okunacak kadar koyu
+const AYLAR = en ? "January February March April May June July August September October November December".split(" ") : ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const RENK = { rayli: "#007673", karayolu: "#e9531e", deniz: "#247da3", gri: "#7896ab", lacivert: "#082c40" };
+const KOYU = { "#e9531e": "#c8430f", "#247da3": "#07665f", "#7896ab": "#455f70", "#c3cbe0": "#455f70" };    // açık renkli çizginin yazısı, okunacak kadar koyu
 const SAATLER = Array.from({ length: 24 }, (_, i) => i);
 
-const sayi = (n, basamak = 0) => Number(n).toLocaleString("tr-TR", { maximumFractionDigits: basamak });
-const okunur = n => (n >= 1e6 ? `${sayi(n / 1e6, 1)} milyon` : n >= 1e4 ? `${sayi(n / 1e3)} bin` : n >= 1e3 ? sayi(Math.round(n / 10) * 10) : sayi(n));   // 545229 -> 545 bin
-const saat = s => `${String(s).padStart(2, "0")}.00`;
+const sayi = (n, basamak = 0) => Number(n).toLocaleString(en?"en-GB":"tr-TR", { maximumFractionDigits: basamak });
+const okunur = n => en ? (n>=1e6?sayi(n/1e6,1)+"M":n>=1e4?sayi(n/1000,1)+"k":sayi(n)) : (n >= 1e6 ? `${sayi(n / 1e6, 1)} milyon` : n >= 1e4 ? `${sayi(n / 1e3)} bin` : n >= 1e3 ? sayi(Math.round(n / 10) * 10) : sayi(n));   // 545229 -> 545 bin
+const saat = s => `${String(s).padStart(2, "0")}${tr(".00",":00")}`;
 const EKLER = "da de de te te te da de de da da de de te te te da de de da de de de te".split(" ");
 const saatte = s => `${saat(s)}'${EKLER[s]}`;                                                                                                           // 18 -> 18.00'de, 4 -> 04.00'te
 const tarih = (t, yil = false) => `${Number(t.slice(8, 10))} ${AYLAR[t.slice(5, 7) - 1]}${yil ? ` ${t.slice(0, 4)}` : ""}`;                         // 2024-03-11 -> 11 Mart
@@ -32,38 +32,85 @@ const github = (() => {    // GitHub Pages adresinden depo adresi: ad.github.io/
   return location.hostname.endsWith(".github.io") ? `https://github.com/${ad}/${depo}` : "https://github.com/OaRist/istanbul-mobilite-veri-platformu";
 })();
 
-function cerceve() {
-  const acik = (location.pathname.split("/").pop() || "index").replace(".html", "");
-  const sayfalar = [["kesfet.html", "Keşfet"], ["veri.html", "Veri"], ["nasil.html", "Nasıl Yapıldı"]];
-  document.body.prepend(el("header", { className: "ust" }, el("div", { className: "kap" },
-    el("a", { className: "ad", href: "index.html" }, el("i", { ariaHidden: "true" }), "İstanbul Mobilite Veri Platformu"),
-    el("nav", { ariaLabel: "Sayfalar" }, sayfalar.map(([adres, ad]) => {
-      const a = el("a", { href: adres }, ad);
-      if (adres === `${acik}.html`) a.setAttribute("aria-current", "page");
-      return a;
-    })))));
-  document.body.append(el("footer", { className: "alt" }, el("div", { className: "kap" },
-    el("div", {},
-      el("p", {}, "Kaynak: İstanbul Büyükşehir Belediyesi Açık Veri Portalı (data.ibb.gov.tr), İBB Açık Veri Lisansı."),
-      el("p", { className: "soluk" }, "Toplu ulaşım verisi Ocak-Mart 2024'ü, trafik verisi 2024'ün tamamını kapsar. Panel canlı veri göstermez."),
-      el("p", { className: "soluk", id: "aktarim" })),
-    el("div", { id: "alt-kunye" }, el("p", {}, el("a", { href: "nasil.html" }, "Platform nasıl yapıldı?"), " ", github && el("a", { href: github }, "Kaynak kod"))))));
+// A drawing of the bridge in elevation. Its grid is decorative, not a plot.
+function bridgePrint(){
+  const line=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}"/>`
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+  const tower=x=>`<g transform="translate(${x} 0)">
+    <path d="M-10 284L-6 43H6L10 284Z" fill="#09324b"/>
+    <path d="M-6 278L-4 48H0L-1 278Z" fill="#426d7e"/>
+    <path fill="#092e44" d="M-14 276H14V287H-14ZM-18 287H18V291H-18Z"/>
+    <rect x="-3" y="36" height="6" width="6" rx="1" fill="#ff5120"/>
+    <path d="M-7 54h15m-15 9h15m-15 9h15" stroke="#fff4c3" stroke-width="1"/>
+  </g>`
+  const span=386, x0=258
+  const suspension=repeat(31,i=>{
+    const t=(i+1)/32
+    return line(x0+t*span,47+558*t*(1-t),x0+t*span,206)
+  })
+  const anchor=repeat(17,i=>{
+    const dx=12*(i+1),y=47+dx*.86-.00045*dx*dx
+    return line(x0-dx,y,x0-dx,206)+line(x0+span+dx,y,x0+span+dx,206)
+  })
+  return `<svg viewBox="0 0 840 320" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="graph" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 30V0H30" stroke="#16566b" stroke-width=".7" opacity=".36" fill="none"/></pattern>
+      <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fa4710"/><stop offset="1" stop-color="#ffad3a"/></linearGradient>
+    </defs>
+    <rect width="840" height="310" fill="url(#graph)"/>
+    <circle cx="514" cy="151" r="100" fill="url(#sun)"/>
+    <path fill="#78a7a8" d="M0 280L100 228l24 3 24-10 34 14 17-5 90 38 36-3 50 18 129-10 58-27 20 3 52-16 45 3 94-58 57 1 20-9V320H0Z"/>
+    <path fill="#367582" d="M0 205l63 28 54 28 52 9 80 22 315-2 62-22 53-5 71-40 90-16V320H0Z"/>
+    <g fill="#15465c">${repeat(85,i=>{
+      const x=i*10,y=Math.min(292,238+Math.sin(i*.51)*9+Math.min(i,84-i)*2.25)-(i*19%17)
+      return `<path d="M${x} ${y}l5 -3 5 3V300h-10Z"/>`
+    })}</g>
+    <path d="M0 292h840v28H0z" fill="#0b4059"/>
+    <path d="M0 292H840M0 301h357m35-4h232m-437 13h186m321-10h140" stroke="#b8e1dd" stroke-width="1.4" fill="none"/>
+    <g fill="none" stroke="#0a3a52" stroke-width="1.35">${suspension}${anchor}</g>
+    <path d="M33 218Q145 144 258 47Q451 326 644 47Q765 151 861 218" fill="none" stroke="#092e44" stroke-width="4"/>
+    ${tower(258)}${tower(644)}
+    <g fill="#0b3145"><path d="M0 204h840v12H0z"/>${repeat(4,i=>`<rect x="${[73,160,744,815][i]}" y="209" width="6" height="65"/>`)}</g>
+    <path d="M0 208H840" fill="none" stroke="#82bcc6" stroke-width="1.4"/>
+    <g stroke="#0b4863" stroke-width="1" stroke-dasharray="4 4" opacity=".58"><path d="M258 0V316M644 0V316M55 45H790M72 19H815"/></g>
+    <g fill="#ffeeba">${repeat(27,i=>`<circle cx="${40+i*30}" cy="212" r="1.35"/>`)}</g>
+    <g class="bridge-traffic" fill="#fa541e"><rect x="292" y="197" width="16" height="7" rx="2"/><rect x="345" y="199" width="10" height="5" rx="2"/><rect x="510" y="198" width="11" height="6" rx="2"/><rect x="667" y="197" width="16" height="7" rx="2"/></g>
+    <g fill="none" stroke="#0b374b" stroke-width="2.8" stroke-linecap="round"><path d="M348 69q10 -2 17 6 1-10 18-13m-62 25q8-1 12 4 3-6 10-7m274-63q-10-2-19 6-2-8-16-10"/></g>
+  </svg>`
 }
 
-// kunye.json: platformu hazırlayanın adı ve bağlantıları. Dosya yoksa ad hiçbir yerde görünmez.
-async function kunye() {
-  const yanit = await fetch("kunye.json");
-  if (!yanit.ok) return null;
-  const k = await yanit.json(), bag = [];
-  if (k.linkedin) bag.push(el("a", { href: k.linkedin }, "LinkedIn"));
-  if (k.github || github) bag.push(el("a", { href: k.github || github }, "GitHub"));
-  for (const kutu of document.querySelectorAll("[data-kunye]")) {
-    kutu.replaceChildren(el("span", {}, "Hazırlayan: ", el("b", {}, k.ad), k.unvan ? `, ${k.unvan}` : ""), ...bag.flatMap(b => [" · ", b.cloneNode(true)]));
-    kutu.hidden = false;
+function cerceve(){
+  const app=$('#app')
+  app.insertAdjacentHTML('afterbegin',header())
+  app.insertAdjacentHTML('beforeend',footer())
+  initNav()
+  if(en){
+    $$('[data-en]').forEach(e=>e.textContent=e.dataset.en)
+    document.title=$('h1').textContent+' · Istanbul Mobility Data Platform'
+    if($('#sekmeler')) $('#sekmeler').ariaLabel='Explore'
+    if($('.atla')) $('.atla').ariaLabel='On this page'
   }
-  document.getElementById("alt-kunye")?.prepend(el("p", {}, "Hazırlayan: ", el("b", {}, k.ad)));
-  return k;
+  if($('.cable-art')) $('.cable-art').innerHTML=bridgePrint()
+  if($('.sub-cover .coast')) $('.coast').insertAdjacentHTML('beforeend',vessel())
+  if($('.atla')) {
+    const anchors=$$('.atla a')
+    const update=()=>anchors.forEach(a=>{
+      if(a.hash===(location.hash.startsWith('#tablo-')?'#mimari':location.hash||'#adimlar'))a.setAttribute('aria-current','location')
+      else a.removeAttribute('aria-current')
+    })
+    addEventListener('hashchange',update);update()
+  }
+  const sectionIcons={hat:'rail',kopru:'dots',harita:'target'}
+  for(const b of $$('[data-sekme]')){
+    b.insertAdjacentHTML('afterbegin',icon(sectionIcons[b.dataset.sekme],19))
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.matches('input,textarea,select')&&$('.arama input')){
+      e.preventDefault();$('.arama input').focus()
+    }
+  })
 }
+cerceve()
 
 // Panelin son hesaplandığı an: gece akışı her çalıştığında yenilenir. Panelin verisi henüz yoksa sayfada tek bir cümle durur.
 async function aktarim() {
@@ -74,7 +121,7 @@ async function aktarim() {
     return;
   }
   const { zaman } = await yanit.json();
-  document.getElementById("aktarim").textContent = `Son hesaplama: ${tarih(zaman, true)}, ${zaman.slice(11).replace(":", ".")}.`;
+  document.getElementById("aktarim").textContent = `${tr("Son hesaplama","Last calculated")} · ${tarih(zaman, true)} · ${zaman.slice(11).replace(":", tr(".",":"))}`;
 }
 
 /* ---------- Kişisel bulgu: bulgum.js ---------- */
@@ -108,43 +155,50 @@ addEventListener("error", o => { if (/bulgum\.js/.test(o.filename)) bulguHatasi(
 /* ---------- Hat arama kutusu ---------- */
 
 // kutu: boş bir div. secince(hat) seçilen hattın kaydıyla çağrılır. Hat kodu, güzergah ya da tür yazılabilir.
-function hatArama(kutu, hatlar, secince, yer = "Hat kodu ya da durak: M2, Kadıköy, metrobüs") {
+function hatArama(kutu, hatlar, secince, yer = tr("Hat veya istasyon ara","Search by line or station")) {
   const liste = el("ul", { id: `${kutu.id}-liste`, role: "listbox", hidden: true });
-  const giris = el("input", { type: "text", placeholder: yer, autocomplete: "off", spellcheck: false, role: "combobox", ariaLabel: "Hat ara" });
+  const giris = el("input", { type: "text", placeholder: yer, autocomplete: "off", spellcheck: false, role: "combobox", ariaLabel: tr("Hat ara","Search for a line") });
   giris.setAttribute("aria-controls", liste.id);
   giris.setAttribute("aria-expanded", "false");
-  const aranacak = hatlar.map(h => sade(`${h.a} ${h.k} ${h.g} ${h.t}`));
+  const aranacak = hatlar.map(h => sade(`${h.a} ${h.k} ${h.g} ${h.t} ${routeText(h.t)} ${h.station || ""}`));
   let sonuc = [], sira = 0;
-  const kapat = () => { liste.hidden = true; giris.setAttribute("aria-expanded", "false"); };
+  const kapat = () => { giris.removeAttribute("aria-activedescendant"); liste.hidden = true; giris.setAttribute("aria-expanded", "false"); };
   const sec = h => { giris.value = ""; giris.blur(); kapat(); secince(h); };
   const goster = () => {
     const m = sade(giris.value.trim());
-    sonuc = hatlar.map((h, i) => [h, sade(h.a) === m || sade(h.k) === m ? 0 : sade(h.a).startsWith(m) ? 1 : aranacak[i].split(/[\s/()-]+/).some(p => p.startsWith(m)) ? 2 : aranacak[i].includes(m) ? 3 : 9])
+    sonuc = hatlar.map((h, i) => [h, h.station ? (!m ? 9 : sade(h.station) === m ? 0 : sade(h.station).startsWith(m) ? 1 : sade(h.station).includes(m) ? 3 : 9) : sade(h.a) === m || sade(h.k) === m ? 0 : sade(h.a).startsWith(m) ? 1 : aranacak[i].split(/[\s/()-]+/).some(p => p.startsWith(m)) ? 2 : aranacak[i].includes(m) ? 3 : 9])
       .filter(x => x[1] < 9).sort((a, b) => a[1] - b[1]).slice(0, 8).map(x => x[0]);
     sira = 0;
+    giris.removeAttribute("aria-activedescendant");
     ciz();
+    liste.scrollTop=0;
     liste.hidden = false;
     giris.setAttribute("aria-expanded", "true");
   };
   const ciz = () => liste.replaceChildren(...(sonuc.length ? sonuc.map((h, i) => {
-    const li = el("li", { role: "option" }, hatKodu(h), el("span", {}, h.g, " ", el("span", { className: "kucuk" }, h.a === h.t ? "" : h.t)));
+    const li = el("li", { role: "option" }, hatKodu(h), el("span", {}, h.station || h.g, " ", el("span", { className: "kucuk" }, h.station ? tr("İstasyon","Station") : h.a === h.t ? "" : routeText(h.t))));
+    li.id = `${liste.id}-${i}`;
     li.setAttribute("aria-selected", i === sira);
-    li.onpointerdown = o => { o.preventDefault(); sec(h); };
+    if (i === sira) giris.setAttribute("aria-activedescendant", li.id);
+    li.onmousedown = o => o.preventDefault();
+    li.onclick = () => sec(h);
     return li;
-  }) : [el("li", {}, "Bu adla bir hat yok. Kodu ya da güzergahtaki bir yeri deneyin.")]));
+  }) : [el("li", {}, tr("Bu adla bir hat yok. Kodu ya da güzergahtaki bir yeri deneyin.","No match. Try a line number or stop name."))]));
   giris.oninput = giris.onfocus = goster;
   giris.onblur = () => setTimeout(kapat, 120);
   giris.onkeydown = o => {
-    if (o.key === "ArrowDown" || o.key === "ArrowUp") { o.preventDefault(); sira = (sira + (o.key === "ArrowDown" ? 1 : sonuc.length - 1)) % Math.max(1, sonuc.length); ciz(); }
-    else if (o.key === "Enter" && sonuc[sira]) { o.preventDefault(); sec(sonuc[sira]); }
+    if (o.key === "ArrowDown" || o.key === "ArrowUp") { o.preventDefault(); if(liste.hidden){goster();return;} sira = (sira + (o.key === "ArrowDown" ? 1 : sonuc.length - 1)) % Math.max(1, sonuc.length); ciz(); liste.children[sira]?.scrollIntoView({block:"nearest"}); }
+    else if (o.key === "Enter" && !liste.hidden && sonuc[sira]) { o.preventDefault(); sec(sonuc[sira]); }
     else if (o.key === "Escape") kapat();
   };
   kutu.classList.add("arama");
   kutu.replaceChildren(giris, liste);
+  kutu.insertAdjacentHTML("afterbegin",icon("search",21));
   return giris;
 }
-const hatKodu = h => el("span", { className: `kod ${turSinifi(h.t || h.tur)}` }, h.a || h.ad);
-const hatAdresi = h => `kesfet.html#hat-${encodeURIComponent(h.k || h.hat)}`;
+const routeText = h=>en?({Füniküler:"Funicular",Otobüs:"Bus",Metrobüs:"Metrobus",Tramvay:"Tram",Vapur:"Ferry",Teleferik:"Cable car",Tren:"Train"}[h]||h):h;
+const hatKodu = h => el("span", { className: `kod ${turSinifi(h.t || h.tur)}`,style:"--line:"+({M2:"#08805b",M4:"#b33469",M5:"#794292",T1:"#2058a3",METROBUS:"#a3421e",MARMARAY:"#026780","500T":"#613c83"}[h.k]||"var(--accent)") }, routeText(h.a || h.ad));
+const hatAdresi = h => `${subURL("kesfet")}#hat-${encodeURIComponent(h.k || h.hat)}`;
 
 /* ---------- Grafikler (Chart.js) ---------- */
 
@@ -176,14 +230,14 @@ const ucEtiketi = {
 function grafikAyarla() {
   Chart.defaults.font.family = 'Figtree, "Segoe UI", system-ui, sans-serif';
   Chart.defaults.font.size = 13;
-  Chart.defaults.color = "#59617a";
+  Chart.defaults.color = "#455f70";
   Chart.defaults.maintainAspectRatio = false;
   Chart.defaults.animation = false;
 }
 const eskiGrafik = kutu => { Chart.getChart(kutu)?.destroy(); };
 // Grafiğin üstündeki renk açıklaması: [["ad", renk], ...]
 const renkAciklamasi = ogeler => ({ display: ogeler.length > 0, align: "start", onClick: null, labels: { boxWidth: 14, boxHeight: 14, padding: 14,
-  generateLabels: () => ogeler.map(([text, r]) => ({ text, fillStyle: r, strokeStyle: r, lineWidth: 0, fontColor: "#10162e" })) } });
+  generateLabels: () => ogeler.map(([text, r]) => ({ text, fillStyle: r, strokeStyle: r, lineWidth: 0, fontColor: "#0b2d41" })) } });
 
 // cizgi("kimlik", { etiketler, seriler: [{ ad, veri, renk, kalin, nokta }], birim: "yolculuk", baslik: i => "..." })
 // kesik (bulgum.js): değeri boş (null) olan saatte çizgi kesilir, iki yanı boş kalan değer nokta olarak görünür; sonraki seri öncekinin
@@ -198,15 +252,15 @@ function cizgi(kimlik, { etiketler, seriler, birim = "", baslik, enAz, tikSayisi
       pointRadius: ({ dataIndex: i }) => (kesik && [s.veri[i - 1], s.veri[i + 1]].every(n => n === null || n === undefined) ? 6 : 0),
       cubicInterpolationMode: "monotone", spanGaps: !kesik, etiketNoktasi: s.nokta, etiketKaydir: s.kaydir, etiketRengi: s.etiketRengi ?? KOYU[s.renk] })) },
     options: { interaction: { mode: "index", intersect: false }, layout: { padding: { top: ustte.length ? 4 : 18 } },
-      scales: { x: { grid: { display: false }, border: { color: "#c9c5b9" }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: tikSayisi } },
-                y: { beginAtZero: enAz === undefined, min: enAz, grid: { color: "#ebe8df" }, border: { display: false }, ticks: { maxTicksLimit: 6, callback: n => (n === 0 ? "0" : okunur(n)) } } },
+      scales: { x: { grid: { display: false }, border: { color: "#bccfd3" }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: tikSayisi } },
+                y: { beginAtZero: enAz === undefined, min: enAz, grid: { color: "#dce7e9" }, border: { display: false }, ticks: { maxTicksLimit: 6, callback: n => (n === 0 ? "0" : okunur(n)) } } },
       plugins: { ucEtiketi: { acik: !ustte.length }, legend: renkAciklamasi(ustte),
-        tooltip: { displayColors: seriler.length > 1, padding: 12, backgroundColor: "#10162e", titleFont: { weight: 700 },
+        tooltip: { displayColors: seriler.length > 1, padding: 12, backgroundColor: "#0b2d41", titleFont: { weight: 700 },
           callbacks: { title: t => (baslik ? baslik(t[0].dataIndex) : t[0].label), label: t => `${seriler.length > 1 ? `${t.dataset.label}: ` : ""}${sayi(t.parsed.y, t.parsed.y < 100 ? 1 : 0)} ${birim}`.trim() } } } },
   });
 }
 
-// cubuk("kimlik", { etiketler, veri, renk: "#1f62d8" ya da her çubuğa bir renk, birim: "geçiş", aciklama: [["ad", renk]], not: i => "..." })
+// cubuk("kimlik", { etiketler, veri, renk: "#007673" ya da her çubuğa bir renk, birim: "geçiş", aciklama: [["ad", renk]], not: i => "..." })
 function cubuk(kimlik, { etiketler, veri, renk = RENK.rayli, birim = "", aciklama = [], not = () => "", tikSayisi = 8 }) {
   grafikAyarla();
   const kutu = document.getElementById(kimlik);
@@ -215,12 +269,12 @@ function cubuk(kimlik, { etiketler, veri, renk = RENK.rayli, birim = "", aciklam
     type: "bar",
     data: { labels: etiketler, datasets: [{ data: veri, backgroundColor: renk, borderRadius: 2, categoryPercentage: 1, barPercentage: .8 }] },
     options: { interaction: { mode: "index", intersect: false }, layout: { padding: { top: 4 } },
-      scales: { x: { grid: { display: false }, border: { color: "#c9c5b9" }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: tikSayisi } },
-                y: { beginAtZero: true, grid: { color: "#ebe8df" }, border: { display: false }, ticks: { maxTicksLimit: 6, callback: n => (n === 0 ? "0" : okunur(n)) } } },
+      scales: { x: { grid: { display: false }, border: { color: "#bccfd3" }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: tikSayisi } },
+                y: { beginAtZero: true, grid: { color: "#dce7e9" }, border: { display: false }, ticks: { maxTicksLimit: 6, callback: n => (n === 0 ? "0" : okunur(n)) } } },
       plugins: {
         legend: renkAciklamasi(aciklama),
-        tooltip: { displayColors: false, padding: 12, backgroundColor: "#10162e", callbacks: { label: t => `${sayi(t.parsed.y)} ${birim}`.trim(), afterLabel: t => not(t.dataIndex) } } } },
+        tooltip: { displayColors: false, padding: 12, backgroundColor: "#0b2d41", callbacks: { label: t => `${sayi(t.parsed.y)} ${birim}`.trim(), afterLabel: t => not(t.dataIndex) } } } },
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => { cerceve(); kunye().catch(() => null); aktarim().catch(() => null); });
+document.addEventListener("DOMContentLoaded", () => { aktarim().catch(() => null); });

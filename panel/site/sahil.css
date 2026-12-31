@@ -63,7 +63,7 @@ dialog::backdrop{background:#061e30bc}dialog form{position:absolute;top:.9rem;ri
 #math h2{font-size:clamp(2rem,6vw,2.7rem);margin:1.4rem 0 1rem}#math .link{margin-top:1.3rem}
 .formula{background:var(--paper);margin:1.3rem 0;padding:1rem 1.2rem}.formula p{display:flex;justify-content:space-between;padding:.2rem 0}.formula p:last-child{border-top:1px solid #becfd3;padding-top:.55rem;margin-top:.36rem;color:var(--accent);font-weight:700}
 
-.section,.stories,#mimari,.project{--space:clamp(3.8rem,5.3vw,5.9rem)}
+.section,.stories,:where(body:not([data-page])) #mimari,.project{--space:clamp(3.8rem,5.3vw,5.9rem)}
 h2,.project h2,.atlas h2{font-size:clamp(2.6rem,3.8vw,4.25rem);letter-spacing:-.052em;font-weight:775}
 h3{font-weight:740}.eyebrow{font-family:var(--ff);font-size:.94rem;text-transform:none;letter-spacing:0;font-weight:650;color:var(--accent)}
 .eyebrow+h2{margin-top:.6rem}.link{font-weight:700}
@@ -82,7 +82,7 @@ h3{font-weight:740}.eyebrow{font-family:var(--ff);font-size:.94rem;text-transfor
 .story-key{justify-content:flex-start;gap:1.5rem;font-size:.92rem;margin-top:1.2rem}.story-key span{display:inline-flex;gap:.5rem;align-items:center}.story-key span:before{content:'';width:11px;height:11px;background:#5b8896}
 .plot .fine{margin-top:.75rem;font-size:.88rem}
 .project,.atlas .project{background:#f6fafb}.project h2{font-size:clamp(2.4rem,3.55vw,4.2rem)}
-#mimari,#atlas{background:var(--deep);color:#fbfdfd;--accent:#95e1db;--soft:#36576a;--ink:#f9fafa;--ground:#0b2b3f;--muted:#bed2dc;--hi:#163e55}
+:where(body:not([data-page])) #mimari,#atlas{background:var(--deep);color:#fbfdfd;--accent:#95e1db;--soft:#36576a;--ink:#f9fafa;--ground:#0b2b3f;--muted:#bed2dc;--hi:#163e55}
 #atlas .tools h1{font-family:var(--ff);font-weight:770;letter-spacing:-.05em}.atlas .choices button[aria-pressed=true]{background:var(--ink);color:var(--ground)}#atlas #map-day button[aria-pressed=true]{background:#b5e6e1;color:#092a40}
 .atlas #kopruler{--slow:#c94326;--half:#ffce78;--fast:#007571}
 #atlas .timeline,#atlas .map-note{background:var(--deep)}.map-clock strong,.point-value b{font-family:var(--ff)}
@@ -97,7 +97,7 @@ h3{font-weight:740}.eyebrow{font-family:var(--ff);font-size:.94rem;text-transfor
 .machine-copy .choices{margin:1.75rem 0}.machine-copy .choices button[aria-pressed=true]{background:#dcefeb;color:#0c3041}
 .machine-copy>div#layer-text{max-width:36rem;min-height:12.75rem}
 #layer-text h3{font-size:clamp(1.45rem,1.85vw,2rem)}#layer-text p{color:#cfdee6;margin:.95rem 0;font-size:1.075rem;line-height:1.6}
-#mimari a{display:inline-flex;margin-top:.65rem;color:#b0e4e5}#mimari a:hover{color:white}
+:where(body:not([data-page])) #mimari a{display:inline-flex;margin-top:.65rem;color:#b0e4e5}:where(body:not([data-page])) #mimari a:hover{color:white}
 .tableset{gap:1rem;justify-content:start;letter-spacing:-.025em;font:.86rem var(--mono);color:#f9ca85}
 .audit{border-color:#becfd2}.audit h3{font-weight:750}
 .proof{border-left:1px solid #b3c9d1;padding-left:clamp(2rem,6vw,6rem)}
@@ -221,3 +221,15 @@ html:is([data-sky=blue],[data-sky=night]) .evening{opacity:1}
 
 /* The project and course links already appear together in the new layout. */
 #app ~ #mobilite-kaynak{display:none!important}
+
+/* Navigation shared by all pages, including the traffic atlas. */
+.mast nav a{white-space:nowrap}
+.foot-nav{display:flex;gap:.75rem 1.8rem;flex-wrap:wrap;margin-top:2rem;color:#dceff1;font-size:.98rem;font-weight:580}
+.foot-nav+.foot{margin-top:1.4rem}
+.last-refresh{font-size:.83rem;color:#b3cbd3;margin-top:.75rem}
+.details-link{margin-top:1rem}
+.chart-end{flex-wrap:wrap;gap:.6rem 1.25rem}
+@media(min-width:991px) and (max-width:1330px){.mast nav{gap:1.45vw}.mast nav a{font-size:.94rem}.mast{gap:.7rem}}
+@media(min-width:991px) and (max-width:1100px){.mast nav{gap:1.12vw}.mast nav a{font-size:.875rem}}
+@media(max-width:990px){.mast nav.shown{color:#092f42;background:#f8fbfb}.mast nav a{padding-block:.74rem}.mast nav a[aria-current]{color:#006767}.mast nav a[aria-current]::before{content:"";width:1.05rem;height:3px;background:var(--hot);margin-right:.65rem}}
+@media(max-width:640px){.foot-nav{gap:.75rem 1.2rem;font-size:.93rem}.chart-end .meta{flex-basis:100%}}

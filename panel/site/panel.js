@@ -1,9 +1,5 @@
 
 'use strict'
-const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)]
-const q=new URLSearchParams(location.search), atlas=q.get('tasarim')==='atlas',en=document.documentElement.lang==='en',tr=(a,b)=>en?b:a
-const home='?tasarim=vapur',mapLink='?tasarim=atlas'
-const repo='https://github.com/OaRist/istanbul-mobilite-veri-platformu',personal='https://www.linkedin.com/in/ermanergec'
 const ns=new Intl.NumberFormat(tr('tr-TR','en-GB'),{maximumFractionDigits:1}),fmt=n=>n==null?'—':ns.format(n),hh=h=>String(h%24).padStart(2,'0'),time=h=>hh(h)+tr('.00',':00')
 const last=h=>time(h)+'–'+time(h+1),total=a=>a.reduce((v,w)=>v+w,0),peak=a=>a.indexOf(Math.max(...a)),low=a=>a.indexOf(Math.min(...a))
 const esc=a=>String(a??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -12,33 +8,6 @@ const {sehir:city,hatlar:routes,istasyonlar:stations,kopruler:bridges,hat_detay:
 const days=tr(['Hafta içi','Cumartesi','Pazar'],['Weekdays','Saturday','Sunday']),week=[days[0],tr('Hafta sonu','Weekend')]
 const speed=tr('km/sa','km/h'),passes=tr('geçiş','entries'),trips=tr('yolculuk','trips'),period=tr('Ocak – Mart 2024','Jan – Mar 2024')
 let anim=null,lineDay=0,lineHour=18,current,selectedStop,day=nParam("gun",3),hour=nParam("saat",24,18),bridgeDay=day,bridgeHour=hour,selectedBridge=0
-const icons={
-  bus:'<rect x="3" y="3" width="18" height="16" rx="4"/><path d="M4 12h16M7 19v2m10-2v2M8 7h8M7 15.7h1m8 0h1"/>',
-  rail:'<rect x="4" y="2" width="16" height="16" rx="5"/><path d="M4 11h16M12 3v8M7 15h1m8 0h1M8 18l-3 4m11-4 3 4M7 20h10"/>',
-  ferry:'<path d="M3 20q2-2 4 0t5 0 5 0 4 0M6 17 3 12l9-3 9 3-3 5M6 10V5h12v5m-8-5V2h4v3M12 9v8"/>',
-  search:'<circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5 5"/>',
-  github:'<path fill="currentColor" stroke="none" d="M12 .9C5.8.9.8 6 .8 12.2c0 5 3.2 9.2 7.6 10.7.6.1.8-.2.8-.5v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.3 1 .1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.3-5.1-5.6 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.5.1-3 0 0 .9-.3 3.1 1.1a11 11 0 0 1 5.6 0c2.1-1.4 3.1-1.1 3.1-1.1.6 1.5.2 2.7.1 3 .7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.3-5.1 5.6.4.4.8 1 .8 2.1v3.1c0 .3.2.6.8.5a11.3 11.3 0 0 0 7.6-10.8C23.2 6 18.2.9 12 .9Z"/>',
-  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',close:'<path d="m5 5 14 14M5 19 19 5"/>',
-  play:'<path d="M7 4.4q0-1 1-.5l12 7.4q1 .7 0 1.4L8 20.1q-1 .5-1-.5z" fill="currentColor" stroke="none"/>',pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
-  download:'<path d="M4 15v5h16v-5M12 3v12M7 10l5 5 5-5"/>',dots:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="7" r="3"/><path d="M9 17c4.5 0 1.5-10 6-10"/>',
-  plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',fit:'<path d="M4 10V4h6M14 4h6v6m0 4v6h-6M4 14v6h6"/>',
-  target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
-  data:'<ellipse cx="12" cy="5" rx="8.5" ry="3"/><path d="M3.5 5v14c0 4 17 4 17 0V5M3.5 12c0 4 17 4 17 0"/>',
-  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/>'
-}
-const icon=(name,s=20)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" width="${s}" height="${s}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`
-function logo(){return `<a class="brand" href="${home}" aria-label="${tr('İstanbul Mobilite Veri Platformu','Istanbul Mobility Data Platform')}">
-  <svg width="48" height="48" viewBox="0 0 52 52" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.6">
-  <path d="M4 32V19m0 5Q11 23 13 10v23m0-18q5 13 13 13t13-13m0 18V10q2 13 9 14m0-5v13M4 32h44" stroke-linejoin="round"/>
-  <path d="M5 39q5-4 10 0t10 0 10 0 11 0" stroke-width="3.1"/><circle cx="26" cy="14" r="6.8" stroke="none" fill="var(--hot)"/></svg>
-  <span>${tr('İstanbul Mobilite','Istanbul Mobility')}<small>${tr('Veri Platformu','Data Platform')}</small></span></a>`}
-const links=[[home,tr('Şehir','City')],[home+'#hatlar',tr('Hatlar','Lines')],[home+'#kopruler',tr('Köprüler','Bridges')],[mapLink,tr('Trafik atlası','Traffic atlas')],[home+'#veri',tr('Veri','Data')],[home+'#proje',tr('Proje ve eğitim','Project & course')]]
-const ext='target="_blank" rel="noopener"'
-function header(){return `<a class="skip" href="#icerik">${tr('İçeriğe geç','Skip to content')}</a><header><div class="wrap mast">${logo()}
-    <nav id="nav" aria-label="${tr('Ana menü','Main menu')}">${links.map(([url,label],i)=>`<a data-clock href="${!atlas&&url.includes("#")?url.slice(url.indexOf("#")):url}"${i===(atlas?3:0)?' aria-current="page"':''}>${label}</a>`).join('')}</nav>
-    <div class="utilities"><div class="lang">${['TR','EN'].map((l,i)=>`<a data-locale="${l}" lang="${l.toLowerCase()}" aria-label="${i?'English':'Türkçe'}" ${!!i===en?'aria-current="true"':''}>${l}</a>`).join('<span>/</span>')}</div>
-    <a href="${repo}" ${ext} class="git" aria-label="GitHub">${icon('github',22)}</a>
-    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="${tr('Menü','Menu')}">${icon('menu',25)}</button></div></div></header>`}
 const typeText=h=>en?({Otobüs:'Bus',Metrobüs:'Metrobus',Vapur:'Ferry',Füniküler:'Funicular',Tramvay:'Tram',Teleferik:'Cable car',Tren:'Train'}[h]||h):h
 const lineName=h=>typeText(h.a)
 const routeColor=h=>({M2:'#08805b',M4:'#b33469',M5:'#794292',T1:'#2058a3',METROBUS:'#a3421e',MARMARAY:'#026780','500T':'#613c83'}[h.k]||({Otobüs:'#8e4430',Vapur:'#007a96',Tramvay:'#305da1',Metro:'#46518d'}[h.t]||'#316070'))
@@ -128,7 +97,7 @@ function selectLine(h,s=null,jump=false,manual=true){
   p.innerHTML=`<div class="line-title">${label(h)}<h3>${esc(h.g)}</h3></div>
     <div class="line-tools">${rail?`<label class="drop"><select id="station" aria-label="${tr('İstasyon','Station')}"><option value="">${tr('Tüm hat','Entire line')}</option>${rail.map((it,i)=>`<option value="${i}" ${it===s?'selected':''}>${esc(it.a)}</option>`).join('')}</select></label>`:`<span class="meta">${esc(typeText(h.t))} · ${esc(h.k)}</span>`}${choices('line-day',s?week:days,lineDay,tr('Hat için gün seçin','Line day type'))}</div>
     <p id="line-insight"></p><div id="line-value" class="readout"></div><div class="bars" id="line-chart"></div>
-    <div class="chart-end"><span class="meta">${tr('Saatlik ortalama','Hourly average')} · ${period}</span><button class="link" id="line-csv">${icon('download',17)}${tr('Günlük veriler','Daily data')} (CSV)</button></div>`
+    <div class="chart-end"><span class="meta">${tr('Saatlik ortalama','Hourly average')} · ${period}</span><a class="link" href="${subURL('kesfet')}#hat-${encodeURIComponent(h.k)}${s?':'+encodeURIComponent(s.a):''}">${tr('Gün gün incele','Explore by date')} ↗</a><button class="link" id="line-csv">${icon('download',17)}${tr('Günlük veriler','Daily data')} (CSV)</button></div>`
   if(rail)$('#station').onchange=e=>{selectLine(h,rail[e.target.value]||null);$('#station').focus({preventScroll:true})}
   bindChoice('line-day',i=>{lineDay=i;lineDraw()});lineDraw()
   if(jump){$('#hatlar').scrollIntoView({block:'start'});p.tabIndex=-1;p.focus({preventScroll:true})}
@@ -143,11 +112,13 @@ function bridgesView(){
     <div class="title-flex"><div><div class="eyebrow">${tr('Karayolu','Road traffic')}<span> / </span>2024</div><h2>${tr('Köprülerde trafik','Bridge traffic')}</h2></div>${choices('bridge-day',days,bridgeDay,tr('Köprüler için gün seçin','Bridge day type'))}</div>
     <div class="bridge-hint"><span>${tr('Saatlere göre ortanca hız','Median speed by hour')} · ${speed}</span><div class="key">${tr('Yavaş','Slow')} <i></i> ${tr('Hızlı','Fast')}</div></div>
     <div id="matrix"></div><div id="bridge-value"></div>
+    <a class="link details-link" id="explore-bridge" href="${subURL('kesfet')}#kopru-1">${tr('Aylara göre karşılaştır','Compare by month')} ↗</a>
     <p class="fine">${tr('Her kutu bir saati gösteriyor. Beş köprü için toplam 26 ölçüm noktası kullandım. Köprüye bir kilometreden daha uzak noktaları ve resmi tatilleri hesaba katmadım.','Each square covers one hour. The 26 monitoring points are all within a kilometre of a bridge. Public holidays are excluded.')}</p>
   </section>`
 }
 function matrixPick(j,h){
   bridgeHour=h;selectedBridge=j
+  $('#explore-bridge').href=subURL('kesfet')+'#kopru-'+(j+1)
   $$('#matrix .heatrow').forEach((row,k)=>{
     row.classList.toggle('selected',j===k)
     $$('[data-cell]',row).forEach((b,i)=>{b.setAttribute('aria-pressed',i===h&&k===j);b.tabIndex=i===h&&k===j?0:-1;b.classList.toggle('col',i===h)})
@@ -182,7 +153,7 @@ const sets=[
 function dataView(){return `<section id="veri" class="section wrap split">
   <div><div class="eyebrow">${tr('İBB Açık Veri','İBB Open Data')}</div><h2>${tr('Veri setleri','Datasets')}</h2>
   <p>${tr('2024’ün ilk üç ayında İstanbul’da toplu taşımayla 644.870.949 yolculuk yapıldı. Hat ve istasyon tabloları bu üç ayı, trafik ölçümleri ise yılın tamamını kapsıyor.','Istanbul recorded 644,870,949 public transport trips in the first three months of 2024. Line and station figures cover those three months. Road traffic figures cover the full year.')}</p>
-  <a class="link" href="veri.html" ${ext}>${icon('data',18)}${tr('Verileri filtrele ve indir','Filter and download the data (in Turkish)')}</a></div>
+  <a class="link" href="${subURL('veri')}">${icon('data',18)}${tr('Verileri filtrele ve indir','Filter and download the data')}</a></div>
   <div>${sets.map(([t,d,n],i)=>`<button data-download="${i}" class="file-row"><span><b>${t}</b><small>${d} · ${fmt(n)} ${tr('satır','rows')}</small></span><span>CSV ${icon('download',19)}</span></button>`).join('')}<p id="download-error" role="status"></p></div></section>`}
 function about(){return `<section class="project" id="proje"><div class="wrap">
   <div class="about-top"><div class="about-intro"><div class="eyebrow"><i></i>${tr('Bitirme projesi','Capstone project')}</div>
@@ -211,32 +182,18 @@ function about(){return `<section class="project" id="proje"><div class="wrap">
   <output id="audit-result"></output><div id="audit-state" role="status"></div></div></div>
   <div class="refs"><a class="action" href="${repo}" ${ext}>${icon('github',20)}${tr('GitHub · Proje kodu','GitHub · Project code')}</a>
   <a class="link" href="${bootcamp}" ${ext}>${icon('dots',20)}${tr('Tech Istanbul eğitim şablonu','Tech Istanbul starter project')}</a>
-  <a class="link" href="#mimari">${icon('data',18)}${tr('Veri mimarisi','Data architecture')}</a>
+  <a class="link" href="${subURL('nasil')}#mimari">${icon('data',18)}${tr('Veri mimarisi','Data architecture')}</a>
   </div></div>
 </section>`}
-function footer(){return `<footer><div class="wrap"><div class="topline">${logo()}
-  <div><a href="https://oarist.com/" ${ext}>OaRist</a><a href="${personal}" ${ext}>LinkedIn</a><a href="${repo}" ${ext}>GitHub</a></div></div>
-  <div class="foot"><span>${tr('Kaynak','Source')} · <a ${ext} href="https://data.ibb.gov.tr/">${tr('İBB Açık Veri Portalı','İBB Open Data Portal')}</a> · ${tr('İBB Açık Veri Lisansı','İBB Open Data Licence')}</span><span>${tr('Tüm ölçümler 2024’e ait.','All readings are from 2024.')}</span></div></div></footer>`}
-function langLinks(){
-  $$('[data-locale]').forEach(el=>{
-    const u=new URL(location.href)
-    u.searchParams.delete('lang')
-    el.href=new URL((el.dataset.locale==='EN'?'en.html':'./')+u.search+u.hash,u).href
-  })
-}
 document.title=(atlas?tr('Trafik atlası','Traffic atlas'):tr('İstanbul’un 24 saati','24 hours in Istanbul'))+' · '+tr('İstanbul Mobilite Veri Platformu','Istanbul Mobility Data Platform')
 $('#app').innerHTML=header()+`<main id="icerik">${atlas?atlasView()+bridgesView():cover()+transport()+railway()+stories()+bridgesView()+dataView()+architecture()+about()}</main>`+footer()
-langLinks()
-window.addEventListener('hashchange',langLinks)
-const setOpen=on=>{$('#nav').classList.toggle('shown',on);$('#menu').setAttribute('aria-expanded',on);$('#menu').innerHTML=icon(on?'close':'menu',25)}
-$('#menu').onclick=()=>setOpen(!$('#nav').classList.contains('shown'))
+initNav()
 document.addEventListener('click',e=>{
-    if(!e.composedPath().includes($('#menu'))&&$('#nav').classList.contains('shown'))setOpen(false)
     const b=e.target.closest('[data-line]')
     if(b)selectLine(route(b.dataset.line),null,true)
 })
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){setOpen(false);stopPlay()}
+  if(e.key==='Escape')stopPlay()
   if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.matches('input,textarea,select')){
     if(!atlas&&!$('#method').open){e.preventDefault();($('#quick-search')||$('#line-search')).focus()}
   }

@@ -5,7 +5,7 @@ const YERLER = [    // haritada yolu bulmak için bilinen yerler: ad, enlem, boy
   ["Taksim", 41.037, 28.985, 1], ["Kadıköy", 40.990, 29.029, 1], ["Bakırköy", 40.980, 28.872, 1], ["İstanbul Havalimanı", 41.261, 28.742, 1], ["Silivri", 41.074, 28.246, 1],
   ["Pendik", 40.877, 29.235, 1], ["Sarıyer", 41.167, 29.050, 2], ["Beylikdüzü", 41.001, 28.642, 2], ["Ataşehir", 40.993, 29.124, 2], ["Sabiha Gökçen", 40.899, 29.309, 2],
   ["Çatalca", 41.144, 28.461, 2], ["Şile", 41.175, 29.612, 1], ["Yavuz Sultan Selim Köprüsü", 41.203, 29.112, 2], ["Üsküdar", 41.026, 29.016, 2]];
-const TONLAR = { arac: ["#dbe7fa", "#b9d2f6", "#8db6f0", "#5e97e8", "#3478dc", "#1d57b4", "#123c84", "#0a2350"],
+const TONLAR = { arac: ["#d6eeeb", "#afdfd9", "#81c8c3", "#4eaaa8", "#208984", "#006b69", "#0a4c5f", "#082c40"],
                  hiz: ["#6b1f05", "#9c3208", "#cf4a12", "#ee6d31", "#f59a6b", "#f9c0a0", "#fbdccb", "#fdeee5"] };
 
 // secenek: { kumanda: düğme ve kaydırıcı, oynat: açılınca bir tur, secince: noktaya tıklanınca, genis: bütün yer adları }
@@ -22,10 +22,10 @@ async function trafikHaritasi(kutu, secenek = {}) {
   esikHesapla("arac");
   const tonu = v => { const e = esikler[durum.olcu], i = e.findIndex(x => v < x); return i < 0 ? e.length : i; };
 
-  const tuval = el("canvas", { role: "img", ariaLabel: "İstanbul haritası: ölçüm noktalarında seçilen saatin trafiği" });
+  const tuval = el("canvas", { role: "img", ariaLabel: tr("İstanbul haritası: ölçüm noktalarında seçilen saatin trafiği","Traffic by monitoring point at the selected hour") });
   const ipucu = el("div", { className: "harita-ipucu", hidden: true }), saatYazisi = el("output", { className: "harita-saat" });
-  const oynat = el("button", { className: "dugme", type: "button" }, "Günü oynat");
-  const kaydirici = el("input", { type: "range", min: 0, max: 23, value: durum.saat, ariaLabel: "Günün saati" });
+  const oynat = el("button", { className: "dugme", type: "button" }, tr("Günü oynat","Play day"));
+  const kaydirici = el("input", { type: "range", min: 0, max: 23, value: durum.saat, ariaLabel: tr("Günün saati","Hour of day") });
   const aciklama = el("div", { className: "harita-aciklama" });
   kutu.classList.add("harita");
   kutu.replaceChildren(el("div", { className: "harita-cizim" }, tuval, saatYazisi, ipucu), el("div", { className: "harita-kumanda" }, oynat, kaydirici), aciklama);
@@ -38,9 +38,9 @@ async function trafikHaritasi(kutu, secenek = {}) {
   function ciz() {
     kaydirici.value = durum.saat;
     saatYazisi.textContent = saat(durum.saat);
-    aciklama.replaceChildren(...(durum.olcu === "arac" ? ["sakin", el("i", { style: `background:linear-gradient(90deg,${TONLAR.arac.join(",")})` }), "yoğun"]
-      : ["yavaş", el("i", { style: `background:linear-gradient(90deg,${TONLAR.hiz.join(",")})` }), "hızlı"]),
-      el("span", {}, `${sayi(n)} nokta, olağan bir ${durum.gun === "ici" ? "hafta içi" : "hafta sonu"} günü, 2024`));
+    aciklama.replaceChildren(...(durum.olcu === "arac" ? [tr("sakin","quiet"), el("i", { style: `background:linear-gradient(90deg,${TONLAR.arac.join(",")})` }), tr("yoğun","busy")]
+      : [tr("yavaş","slow"), el("i", { style: `background:linear-gradient(90deg,${TONLAR.hiz.join(",")})` }), tr("hızlı","fast")]),
+      el("span", {}, tr(`${sayi(n)} nokta · ${durum.gun === "ici" ? "Hafta içi" : "Hafta sonu"} · 2024`, `${sayi(n)} points · ${durum.gun === "ici" ? "Weekdays" : "Weekends"} · 2024`)));
     c.clearRect(0, 0, en, boy);
     const sirali = veri.nokta.map((_, i) => [i, deger(i)]).filter(x => x[1] !== null).sort((a, b) => (durum.olcu === "arac" ? a[1] - b[1] : b[1] - a[1]));
     for (const [i, v] of sirali) {
@@ -49,7 +49,7 @@ async function trafikHaritasi(kutu, secenek = {}) {
       c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
     }
     c.font = `700 ${en < 560 ? 11 : 13}px Figtree, "Segoe UI", sans-serif`;
-    c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = "rgba(255,255,255,.94)"; c.fillStyle = "#10162e";
+    c.lineJoin = "round"; c.lineWidth = 5; c.strokeStyle = "rgba(255,255,255,.94)"; c.fillStyle = "#082c40";
     const dolu = [];    // üst üste binen yer adlarından önce geleni yazılır
     for (const [ad, enlem, boylam, onem] of [...YERLER].sort((a, b) => a[3] - b[3])) {
       if (onem > (en > 700 ? 2 : 1)) continue;
@@ -73,13 +73,22 @@ async function trafikHaritasi(kutu, secenek = {}) {
     c.setTransform(k, 0, 0, k, 0, 0);
     ciz();
   }
-  new ResizeObserver(olc).observe(tuval.parentElement);
+  // Recompute only on a width change. The canvas sets its own height.
+  let resizeFrame=0;
+  const observer=new ResizeObserver(() => {
+    if(!kutu.isConnected){observer.disconnect();return;}
+    if(en===tuval.parentElement.clientWidth)return;
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{if(kutu.isConnected) olc();});
+  });
+  observer.observe(tuval.parentElement);
+  olc();
   document.fonts?.ready.then(ciz);
 
-  const dur = () => { clearInterval(sayac); sayac = null; oynat.textContent = "Günü oynat"; };
+  const dur = () => { clearInterval(sayac); sayac = null; oynat.textContent = tr("Günü oynat","Play day"); };
   const basla = (tur = Infinity) => {
     let adim = 0;
-    oynat.textContent = "Durdur";
+    oynat.textContent = tr("Durdur","Pause");
     sayac = setInterval(() => {
       if (!kutu.isConnected || ++adim > tur) { dur(); return; }
       durum.saat = (durum.saat + 1) % 24;
@@ -100,7 +109,7 @@ async function trafikHaritasi(kutu, secenek = {}) {
     tuval.style.cursor = v !== null && secenek.secince ? "pointer" : "default";
     if (v === null) return;
     const [x, y] = yer(...veri.nokta[i]);
-    ipucu.textContent = durum.olcu === "arac" ? `${saat(durum.saat)}: ${sayi(v)} araç` : `${saat(durum.saat)}: ${sayi(v)} km/sa`;
+    ipucu.textContent = durum.olcu === "arac" ? `${saat(durum.saat)}: ${sayi(v)} ${tr("araç","vehicles")}` : `${saat(durum.saat)}: ${sayi(v)} ${tr("km/sa","km/h")}`;
     ipucu.style.left = `${Math.max(0, Math.min(x + 12, en - ipucu.offsetWidth))}px`;
     ipucu.style.top = `${Math.max(0, y - 44)}px`;
   };
@@ -113,10 +122,13 @@ async function trafikHaritasi(kutu, secenek = {}) {
   }
   if (secenek.oynat && !matchMedia("(prefers-reduced-motion: reduce)").matches) basla(24);
 
+  let selectedMetric=durum.olcu;
   return {
     veri,
     async ayarla(yeni) {
+      if(yeni.olcu)selectedMetric=yeni.olcu;
       if (yeni.olcu === "hiz" && !veri.hiz) { veri.hiz = await yukle("harita_hiz"); esikHesapla("hiz"); }
+      if(yeni.olcu && selectedMetric!==yeni.olcu)return;
       Object.assign(durum, yeni);
       ciz();
     },
