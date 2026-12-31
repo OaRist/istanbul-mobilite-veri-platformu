@@ -67,7 +67,7 @@ async function hatGoster(kod, istasyon) {
     el("div", { className: "panel-alani" }, el("div", { className: "ust-satir" }, gunBasligi, el("span", { className: "kucuk" }, tr("Boyalı günler yarıyıl tatilini ve Ramazan’ı gösteriyor","Shading marks the school break and Ramadan"))),
       el("div", { className: "grafik", style: "height: 260px; margin-top: 10px" }, el("canvas", { id: "gun-grafigi", role: "img", ariaLabel: tr(`${h.a} hattında günlük yolculuk`,`Daily trips on ${h.a}`) })),
       el("p", { style: "margin-top: 18px" }, dugmeCsv(h, d)),
-      el("p", { className: "kucuk", style: "margin-top: 18px" }, tr("Saatlik ortalamalara resmi tatilleri, yarıyıl tatilini ve Ramazan’ı katmadım. Her kart okutuşu ayrı bir yolculuk sayılıyor.","Hourly averages exclude public holidays, the school break and Ramadan. Each tap counts as a trip, including transfers."))));
+      el("p", { className: "kucuk", style: "margin-top: 18px" }, tr("Saatlik ortalamalara resmi tatiller, yarıyıl tatili ve Ramazan dahil değil. Her kart okutuşu ayrı bir yolculuk sayılıyor.","Hourly averages exclude public holidays, the school break and Ramadan. Each tap counts as a trip, including transfers."))));
   document.title = `${h.a} ${h.g} | ${titleEnd}`;
   const searchItems=hatlar.flatMap(line=>[line,...(istasyonlar[line.k]||[]).map(st=>({...line,station:st.a}))]);
   hatArama(arama, searchItems, x => { location.hash = `hat-${encodeURIComponent(x.k)}${x.station?":"+encodeURIComponent(x.station):""}`; });
@@ -172,7 +172,7 @@ async function kopruGoster(no = 0, gun = 0) {
       el("div", {}, el("h3", {}, tr("Araç sayısı","Vehicles")), el("p", { className: "kucuk" }, tr("köprü çevresindeki bir ölçüm noktasında, saatte","per hour at a monitoring point near the bridge")), el("div", { className: "grafik" }, el("canvas", { id: "arac-grafigi", role: "img", ariaLabel: k.ad+" · "+tr("saat saat araç sayısı","hourly vehicle counts") })))),
     el("div", { className: "panel-alani" }, el("h3", {}, tr("Yıl boyunca","Across the year")), el("p", { className: "kucuk" }, tr("Hafta içi 07.00-20.00 arasının ortalama hızı, aylara göre, km/sa","Average weekday speed between 07:00 and 20:00 by month, km/h")),
       el("div", { className: "grafik", style: "height: 240px" }, el("canvas", { id: "ay-grafigi", role: "img", ariaLabel: k.ad+" · "+tr("aylara göre hız","monthly speeds") }))),
-    el("p", { className: "kucuk", style: "margin-top: 18px" }, tr("Her saat için 2024 boyunca o saatte yapılan ölçümlerin ortanca değerini aldım. Resmi tatilleri hesaba katmadım.","Each hour shows the median of readings for that hour in 2024, excluding public holidays.")));
+    el("p", { className: "kucuk", style: "margin-top: 18px" }, tr("Her saat için 2024 boyunca o saatte yapılan ölçümlerin ortanca değeri kullanıldı. Resmi tatiller dahil değil.","Each hour shows the median of readings for that hour in 2024, excluding public holidays.")));
   document.title = `${k.ad} | ${titleEnd}`;
   cizgi("hiz-grafigi", { etiketler: saatEtiketi, birim: speedUnit, baslik: arasi, seriler: [{ ad: "", veri: hiz, renk: RENK.karayolu, kalin: 4.5 }] });
   cizgi("arac-grafigi", { etiketler: saatEtiketi, birim: tr("araç","vehicles"), baslik: arasi, seriler: [{ ad: "", veri: arac, renk: RENK.lacivert, kalin: 4.5 }] });

@@ -36,7 +36,7 @@ function railway(){return `<section id="hatlar" class="wrap section">
   <div class="title-flex"><div><div class="eyebrow">${tr('904 hat · 272 istasyon','904 lines · 272 stations')}<span> / </span>${period}</div><h2>${tr('Hatlar ve istasyonlar','Lines and stations')}</h2></div>${finder('line-search')}</div>
   <div class="line-layout"><div class="line-list"><h3>${tr('En çok kullanılan hatlar','Busiest lines')}</h3><p class="meta">${tr('Hafta içi günlük ortalama','Average trips per weekday')}</p>
   ${city.hatlar.map(h=>`<button class="line-item" data-line="${esc(h.hat)}">${label(route(h.hat))}<span>${fmt(h.gunluk)}</span></button>`).join('')}</div><div id="line-detail"></div></div>
-  <div class="fine">${tr('Metrodan inip vapura bindiğinizde kartınızı iki kez okutursunuz. Bu tabloda da iki yolculuk görünür. Ortalamalara resmi tatiller, yarıyıl tatili ve Ramazan dahil değil.','Take the metro and then a ferry, and you tap your card twice. That counts as two trips here. The averages exclude public holidays, the school winter break and Ramadan.')}</div></section>`}
+  <div class="fine">${tr('Metrodan inip vapura binen bir yolcunun kartı iki kez okunduğu için tabloda iki yolculuk görünüyor. Ortalamalara resmi tatiller, yarıyıl tatili ve Ramazan dahil değil.','Take the metro and then a ferry, and you tap your card twice. That counts as two trips here. The averages exclude public holidays, the school winter break and Ramadan.')}</div></section>`}
 const allSearch=[]
 for(const h of routes){
   allSearch.push({h,s:null,key:normalize(h.k),full:normalize([h.k,h.a,h.g,h.t,typeText(h.t)].join(' '))})
@@ -113,7 +113,7 @@ function bridgesView(){
     <div class="bridge-hint"><span>${tr('Saatlere göre ortanca hız','Median speed by hour')} · ${speed}</span><div class="key">${tr('Yavaş','Slow')} <i></i> ${tr('Hızlı','Fast')}</div></div>
     <div id="matrix"></div><div id="bridge-value"></div>
     <a class="link details-link" id="explore-bridge" href="${subURL('kesfet')}#kopru-1">${tr('Aylara göre karşılaştır','Compare by month')} ↗</a>
-    <p class="fine">${tr('Her kutu bir saati gösteriyor. Beş köprü için toplam 26 ölçüm noktası kullandım. Köprüye bir kilometreden daha uzak noktaları ve resmi tatilleri hesaba katmadım.','Each square covers one hour. The 26 monitoring points are all within a kilometre of a bridge. Public holidays are excluded.')}</p>
+    <p class="fine">${tr('Her kutu bir saati gösteriyor. Hızlar, köprülere en fazla bir kilometre uzaklıktaki 26 ölçüm noktasından hesaplandı. Resmi tatiller dahil değil.','Each square covers one hour. The 26 monitoring points are all within a kilometre of a bridge. Public holidays are excluded.')}</p>
   </section>`
 }
 function matrixPick(j,h){
@@ -152,14 +152,14 @@ const sets=[
 ]
 function dataView(){return `<section id="veri" class="section wrap split">
   <div><div class="eyebrow">${tr('İBB Açık Veri','İBB Open Data')}</div><h2>${tr('Veri setleri','Datasets')}</h2>
-  <p>${tr('2024’ün ilk üç ayında İstanbul’da toplu taşımayla 644.870.949 yolculuk yapıldı. Hat ve istasyon tabloları bu üç ayı, trafik ölçümleri ise yılın tamamını kapsıyor.','Istanbul recorded 644,870,949 public transport trips in the first three months of 2024. Line and station figures cover those three months. Road traffic figures cover the full year.')}</p>
+  <p>${tr('Sitedeki bütün sayılar, İstanbul Büyükşehir Belediyesi’nin Açık Veri Portalı’nda yayımladığı resmi kayıtlara dayanıyor. Hat ve istasyon tabloları 2024’ün ilk üç ayını, trafik ölçümleri ise yılın tamamını kapsıyor.','Every figure on this site comes from official records published by the Istanbul Metropolitan Municipality on its Open Data Portal. Line and station tables cover the first three months of 2024, and road traffic covers the full year.')}</p>
   <a class="link" href="${subURL('veri')}">${icon('data',18)}${tr('Verileri filtrele ve indir','Filter and download the data')}</a></div>
   <div>${sets.map(([t,d,n],i)=>`<button data-download="${i}" class="file-row"><span><b>${t}</b><small>${d} · ${fmt(n)} ${tr('satır','rows')}</small></span><span>CSV ${icon('download',19)}</span></button>`).join('')}<p id="download-error" role="status"></p></div></section>`}
 function about(){return `<section class="project" id="proje"><div class="wrap">
-  <div class="about-top"><div class="about-intro"><div class="eyebrow"><i></i>${tr('Bitirme projesi','Capstone project')}</div>
+  <div class="about-top"><div class="about-intro"><div class="eyebrow"><i></i>${tr('Proje ve eğitim','Project and course')}</div>
   <h2>Tech Istanbul <br>Data Engineering Bootcamp</h2>
-  <p>${tr('Bu siteyi katılımcılara bitirme projesi örneği olarak hazırladım.','I built this site to give the class a working example for their capstone projects.')}</p>
-  <p>${tr('Gece raporu her seferinde sorunsuz çalışıyordu. Sonra toplamları karşılaştıran testi çalıştırdım. Rapordaki sayı kaynak dosyadakiyle tutmadı. Meğer yolculuk sayısı yerine yolcu sayısını toplamışım.','I once added up passengers instead of trips in the nightly report. The report ran every night without an error. I only spotted the wrong column when I ran a test that compared the total with the source file.')}</p>
+  <p>${tr('İstanbul Büyükşehir Belediyesi’nin teknoloji merkezi Tech Istanbul’da verdiğim 40 saatlik eğitimde, belediyenin resmi ulaşım verisiyle çalışan bu platformu katılımcılarla birlikte sıfırdan kurduk.','In a 40-hour course I taught at Tech Istanbul, the technology centre of the Istanbul Metropolitan Municipality, the class and I built this platform from scratch on the city’s official transport data.')}</p>
+  <p>${tr('Şirketlerde bir veri ekibinin üstlendiği bu işi katılımcılar baştan sona kendileri yürüttü. Bitirme projesinde platformunu kendi adıyla yayımlayan her katılımcı eğitimden, iş görüşmesinde açıp gösterebileceği çalışan bir ürünle ayrılıyor.','Participants did the work that a data team would share in a company, from start to finish. Everyone who publishes the platform under their own name for the capstone leaves with a working product to show in a job interview.')}</p>
   </div>
   <div class="project-art">
     <div class="rails"><img class="streetcar" src="assets/tram.webp" width="1942" height="809" alt="" loading="lazy"></div>
@@ -167,16 +167,16 @@ function about(){return `<section class="project" id="proje"><div class="wrap">
       <a class="author-mark" href="https://oarist.com/" ${ext} aria-label="OaRist">
        <img src="assets/oarist.png" alt="OaRist" loading="lazy" width="512" height="512">
       </a>
-      <div><h3 id="author-title">${tr('Ben kimim?','About me')}</h3>
-       <p>${tr('Ben <strong>Erman Ergeç</strong>. OaRist’te yapay zeka ve veri mühendisliği eğitimleri veriyorum.','I’m <strong>Erman Ergeç</strong>. I teach AI and data engineering at OaRist.')}</p>
+      <div><h3 id="author-title">Erman Ergeç</h3>
+       <p>${tr('<strong>OaRist Kurucusu ve Yapay Zeka Eğitmeni.</strong> Eğitimi ben tasarladım ve verdim, bu siteyi de katılımcılara örnek olarak hazırladım.','<strong>Founder of OaRist and AI trainer.</strong> I designed and taught the course, and built this site as the example for the class.')}</p>
        <a href="https://oarist.com/" ${ext} class="author-domain">oarist.com</a>
       </div>
     </section>
   </div>
   </div>
-  <div class="audit"><div><h3>${tr('Aynı günü iki kez sayarsak ne olur?','What if we count a day twice?')}</h3>
-  <p>${tr('Eğitimde kullandığımız dosyaya üç günün kayıtlarını bilerek ikinci kez ekledik. İBB’nin yayımladığı dosyalarda bu tekrarlar yok.','To try it out, we copied three days of records into the training dataset a second time. Those duplicates aren’t in the original city files.')}</p>
-  <p>${tr('“Tekrarları ayıkla” seçeneğini kapatınca toplam 22.606.378 yolculuk artıyor. Bu hatayı yakalayan test, rapor yayımlanmadan önce çalışan 17 testten biri.','Turn off “Remove duplicates” and 22,606,378 extra trips appear. This is why all 17 tests have to pass before the report goes out.')}</p></div>
+  <div class="audit"><div><h3>${tr('Hatalı veri nasıl yakalanıyor?','How does it catch bad data?')}</h3>
+  <p>${tr('Eğitim dosyasına üç günün kayıtlarını bilerek iki kez koydum, çünkü iş hayatında bu tür tekrarlar hiçbir uyarı vermeden rapora karışabiliyor. İBB’nin yayımladığı dosyalarda bu tekrarlar yok.','I deliberately entered three days twice in the training file, because at work duplicates like these can slip into a report without any warning. The city’s original files don’t contain them.')}</p>
+  <p>${tr('“Tekrarları ayıkla” seçeneğini kapattığınızda toplamın nasıl değiştiğini görebilirsiniz. Platform bu farkı kendisi yakalıyor ve giderilene kadar raporu yayımlamıyor.','Turn off “Remove duplicates” to see how the total changes. The platform catches the difference on its own and holds the report until it is fixed.')}</p></div>
   <div class="proof"><p>${tr('Eğitim dosyasındaki toplam','Total in the training file')} <strong>${fmt(667477327)}</strong></p>
   <label><input id="audit-switch" type="checkbox" role="switch" checked> ${tr('Tekrarları ayıkla','Remove duplicates')}</label>
   <output id="audit-result"></output><div id="audit-state" role="status"></div></div></div>

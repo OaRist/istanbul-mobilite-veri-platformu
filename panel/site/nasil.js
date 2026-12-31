@@ -5,11 +5,11 @@ const SUTUNLAR = en ? [["kaynak","Source",""],["bronze","Bronze","raw"],["silver
 const YOLLAR = en ? {
   aylik: ["Monthly files",RENK.rayli,"These files feed the dashboard. I can add a new month without touching earlier data."],
   gece: ["Nightly pipeline",RENK.karayolu,"Airflow loads a day of data, checks it and updates the report. I replayed seven nights using saved responses from the İBB API."],
-  akis: ["Event stream",RENK.deniz,"Here I simulated gate events using actual hourly totals. This exercise runs separately from the dashboard figures."],
+  akis: ["Event stream",RENK.deniz,"Gate events are processed as they arrive. In the course we ran this pipeline on sample entries generated from the actual hourly totals. They are not part of the dashboard figures."],
 } : {
   aylik: ["Aylık dosyalar", RENK.rayli, "Paneldeki bütün sayıların geldiği yol. Yeni ay, eski aylara dokunulmadan eklenir."],
   gece: ["Gece akışı", RENK.karayolu, "Airflow her gece bir günün verisini alır, denetler, raporu yeniler ve paneli yeniden yazar. İBB API'sinin kaydedilmiş yanıtlarıyla yedi gece çalıştırıldı."],
-  akis: ["Olay akışı", RENK.deniz, "Turnike olayları dosya beklemeden, geldikçe işlenir. Bu deneme için gerçek saatlik sayılardan örnek geçişler ürettim. Bunları paneldeki toplamlara katmadım."],
+  akis: ["Olay akışı", RENK.deniz, "Turnike olayları, dosya beklenmeden geldikçe işlenir. Eğitimde bu akışı, gerçek saatlik sayılardan ürettiğimiz örnek geçişlerle çalıştırdık. Bu geçişler paneldeki toplamlara dahil değil."],
 };
 const acikYollar = t => Object.entries(YOLLAR).filter(([y]) => t.tablolar.some(x => x.yol === y));    // tablosu olmayan yol gösterilmez
 const boyut = b => (b >= 1e6 ? `${sayi(b / 1e6)} MB` : `${sayi(Math.max(1, b / 1e3))} KB`);
@@ -30,7 +30,7 @@ function sayilar(t) {
   kutu("ham").append(...[[tr("Bir Excel sayfasının sınırı","Limit of one Excel sheet"), 1048576, RENK.gri], [tr("Trafik ölçümleri","Traffic readings"), t.ham.trafik, RENK.karayolu], [tr("Toplu ulaşım kayıtları","Public transport records"), t.ham.yolculuk, RENK.rayli]]
     .map(([ad, n, renk]) => el("li", {}, el("div", {}, el("span", {}, ad), el("b", {}, tr(`${sayi(n / 1e6)} milyon satır`,`${sayi(n / 1e6)} million rows`))), el("i", { style: `width: ${100 * n / t.ham.yolculuk}%; background: ${renk}` }))));
   const satirlar = (kimlik, liste) => kutu(kimlik).append(...liste.map(([ad, deger, sonuc]) => el("div", { className: sonuc ? "sonuc" : "" }, el("dt", {}, ad), el("dd", {}, deger))));
-  satirlar("hesap", [[tr("Eğitim kopyasındaki yolculuklar","Trips in the training copy"), sayi(t.toplam.dosyada)], [tr("Çıkardığım üç günlük tekrar","Three duplicate days removed"), `−${sayi(t.toplam.kopya)}`], [tr("Panelde gösterilen yolculuk","Trips shown on the site"), sayi(t.toplam.panelde), true]]);
+  satirlar("hesap", [[tr("Eğitim kopyasındaki yolculuklar","Trips in the training copy"), sayi(t.toplam.dosyada)], [tr("Ayıklanan üç günlük tekrar","Three duplicate days removed"), `−${sayi(t.toplam.kopya)}`], [tr("Panelde gösterilen yolculuk","Trips shown on the site"), sayi(t.toplam.panelde), true]]);
   satirlar("yayin", [[tr("Bütün panelin yeniden hesaplanması","Dashboard calculation time"), tr(`${sayi(t.sure)} saniye`,`${sayi(t.sure)} seconds`)], [tr("İndirilebilen veri seti","Downloadable datasets"), sayi(t.setler)], [tr("Sürekli çalışan sunucu","Always-on servers"), "0"]]);
 }
 
@@ -217,15 +217,17 @@ function mimari(t) {
 
 const kod = yol => (github ? el("a", { href: `${github}/${yol.includes(".") ? "blob" : "tree"}/main/${yol}` }, el("code", {}, yol)) : el("code", {}, yol));
 
-/* ---------- Hazırlayanın kendi notları: kunye.json ---------- */
+/* ---------- Eğitimin kurgusu ---------- */
 
 async function notlar() {
-  const k = await fetch("kunye.json").then(y => (y.ok ? y.json() : {})), bolumler = (en ? [
-    ["The error I almost missed", k.hata && "The nightly report ran without errors, but I had summed passengers instead of trips. I only spotted the difference when I checked the report against the original totals. Changing one line fixed it."],
-    ["When should the bridge report run?", k.karar && "I set the bridge report to start once its source tables are ready. If the overnight job runs late, the report waits for it. A fixed start time could have left me with incomplete figures."]
-  ] : [["Beni en çok uğraştıran", k.hata], ["Köprü raporu neden bekliyor?", k.karar]]).filter(x => x[1]);
-  if (!bolumler.length) return;
-  kutu("not-basligi").textContent = tr(`${k.ad} anlatıyor`,`Notes from ${k.ad}`);
+  const bolumler = en ? [
+    ["One project, real data", "Instead of teaching from ready-made examples, I built the whole course around this platform. We brought in Kafka, Spark, Iceberg, dbt and Airflow, tools that data teams use every day, at the point where the platform needed each one. Participants learned every tool together with the problem it solves."],
+    ["A working product at the end", "Participants did the work that a data team would share in a company, from collecting the data to preparing the site. Everyone who publishes the platform under their own name leaves with a product they can show in a job interview."]
+  ] : [
+    ["Tek proje, gerçek veri", "Eğitimi hazır örnekler üzerinden anlatmak yerine baştan sona bu platformun üzerine kurdum. Kafka, Spark, Iceberg, dbt ve Airflow gibi sektörün kullandığı araçları, platformun her birine ihtiyaç duyduğu noktada devreye aldık. Böylece katılımcılar her aracı, çözdüğü sorunla birlikte öğrendi."],
+    ["Eğitimin sonunda çalışan bir ürün", "Şirketlerde bir veri ekibinin üstlendiği bu işi katılımcılar, verinin toplanmasından sitenin hazırlanmasına kadar kendileri yürüttü. Bitirme projesinde platformunu kendi adıyla yayımlayan her katılımcı eğitimden, iş görüşmesinde açıp gösterebileceği bir ürünle ayrılıyor."]
+  ];
+  kutu("not-basligi").textContent = tr("Eğitimi nasıl kurguladım?","How I designed the course");
   kutu("not-metni").append(...bolumler.map(([baslik, metin]) => el("div", {}, el("h3", {}, baslik), el("p", {}, metin))));
   kutu("notlar").hidden = false;
 }
@@ -236,7 +238,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   sayilar(t);
   denetimler(t);
   kutu("spark-isi").textContent = t.tablolar.some(x => x.ad === "gold.kopru_saatlik" && x.arac === "Spark") ? tr(`${sayi(t.ham.trafik / 1e6)} milyon trafik ölçümünü beş köprünün saatlik özetine indirir.`,`Turns ${sayi(t.ham.trafik / 1e6)} million readings into hourly summaries for five bridges.`) : tr("Her gece gelen trafik ölçümlerinden beş köprünün raporunu kurar.","Builds the nightly report for five bridges.");
-  if (!t.tablolar.some(x => x.arac.includes("Kafka"))) kutu("akis-araci").remove();
   kutu("yollar").append(...acikYollar(t).map(([, [ad, renk, metin]]) => el("li", { style: `--renk: ${renk}` }, el("h3", {}, ad), el("p", {}, metin))));
   kutu("kodlar").append(...t.kod.map(([yol, ad]) => el("li", {}, el("b", {}, ad), kod(yol))));
   mimari(t);

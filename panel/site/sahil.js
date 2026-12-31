@@ -38,7 +38,7 @@ function vessel(){
 function cover(){
  return `<section class="cover"><div class="view"><div class="coast"><img alt="" width="2172" height="724" src="assets/bogaz.webp" fetchpriority="high"><div class="wash"></div>${vessel()}</div></div>
  <div class="wrap"><div class="intro">
- <p class="edition"><span>${tr('Toplu ulaşım','Public transport')}</span>${period}</p>
+ <p class="edition"><span>Tech Istanbul</span>Data Engineering Bootcamp</p>
  <h1>${tr('İstanbul’un<br>24 saati','24 hours<br>in Istanbul')}</h1>
  ${finder('quick-search')}</div></div></section>`
 }
@@ -50,7 +50,7 @@ function transport(){
  <div class="breakdown"><div id="city-count" aria-live="off"></div>
  ${modes.map((name,i)=>`<div class="mode-val">${icon(['bus','rail','ferry'][i],19)}${name}<strong id="mode-${i}"></strong></div>`).join('')}</div>
  <div id="city-chart" class="bars"></div></div>
- <div class="pulse-foot"><button class="how" id="explain">${icon('info',17)}${tr('Bu sayı nasıl hesaplandı?','How was this calculated?')}</button>
+ <div class="pulse-foot"><button class="how" id="explain">${icon('info',17)}${tr('Ocak – Mart 2024 ortalaması, nasıl hesaplandı?','Jan – Mar 2024 average: how it was calculated')}</button>
  <span id="city-note"></span><span class="lamp-key"><i></i>${tr('Her ışıklı pencere ≈ 1.000 deniz yolculuğu','Each lit window ≈ 1,000 ferry trips')}</span></div>
  </div></section>
  <dialog id="method" aria-labelledby="method-title"><form method="dialog"><button aria-label="${tr('Kapat','Close')}">${icon('close',25)}</button></form><div id="math"></div></dialog>`
@@ -110,10 +110,10 @@ function showStory(k){
  const where=match?tr('M2 · Seyrantepe','M2 · Seyrantepe'):tr('İstanbul geneli','Citywide')
  const heading=match?tr('Seyrantepe’de maç var','Match day in Seyrantepe'):tr('İftar saatinde yolculuklar','Around iftar')
  const para=match?tr(
-  `1 Mart Cuma günü Seyrantepe’de turnikelerden <b>${friday('2024-03-01')}</b> kez geçildi. Bir hafta sonra, yine cuma günü, bu sayı <b>${friday('2024-03-08')}</b> oldu. O gün Galatasaray’ın kendi sahasında maçı vardı.`,
+  `1 Mart Cuma günü Seyrantepe turnikelerinden <b>${friday('2024-03-01')}</b> geçiş yapıldı. Galatasaray’ın kendi sahasında oynadığı bir sonraki cuma ise bu sayı <b>${friday('2024-03-08')}</b> oldu.`,
   `On Friday, 1 March, the turnstiles at Seyrantepe recorded <b>${friday('2024-03-01')}</b> entries. The following Friday the count reached <b>${friday('2024-03-08')}</b>. Galatasaray were playing at home that day.`
  ):tr(
-  `Ramazan’dan önce 19.00 ile 20.00 arasında ortalama <b>${fmt(once[19])}</b> yolculuk yapılıyordu. Ramazan’ın ilk üç haftasında sayı <b>${fmt(ramazan[19])}</b> oldu. Saat 17.00 ile 18.00 arasındaysa yolculuk sayısı arttı.`,
+  `Ramazan’dan önce 19.00 ile 20.00 arasında ortalama <b>${fmt(once[19])}</b> olan yolculuk sayısı, Ramazan’ın ilk üç haftasında <b>${fmt(ramazan[19])}</b> oldu. Buna karşılık 17.00 ile 18.00 arasındaki yolculuklar arttı.`,
   `In the three weeks before Ramadan, people made an average of <b>${fmt(once[19])}</b> trips between 19:00 and 20:00 on weekdays. During the first three weeks of Ramadan that figure nearly halved. At 17:00, trips increased.`
  )
  const legend=match?tr(['Diğer günler','İç saha maçları'],['Other days','Home games']):tr(['19 Şubat – 8 Mart','11 – 29 Mart'],['19 Feb – 8 Mar','11 – 29 Mar'])
@@ -131,7 +131,7 @@ function showStory(k){
  <p class="fine">${match?tr(
   `Turuncu çubuklar Galatasaray’ın iç sahada oynadığı ${ek.games.length} maçın günlerini gösteriyor. Maçları, tatilleri ve Ramazan’ı çıkarınca hafta içi günlük geçiş sayısının ortanca değeri ${fmt(med)}.`,
   `Orange bars mark Galatasaray’s ${ek.games.length} home games. The median weekday count was ${fmt(med)} entries, excluding holidays, Ramadan and match days.`
- ):tr('Karşılaştırmada Ramazan’ın ilk üç haftasını ve önceki üç haftayı kullandım. Hafta sonlarını dışarıda bıraktım.','Both periods include weekdays only.')}</p></div>`
+ ):tr('Ramazan’ın ilk üç haftası, önceki üç haftayla karşılaştırıldı. Hafta sonları dahil değil.','Both periods include weekdays only.')}</p></div>`
  const all=$$('.stripes button')
  function choose(i,focus=false){
     all.forEach((b,j)=>{b.tabIndex=i===j?0:-1;b.setAttribute('aria-pressed',i===j)})
@@ -158,7 +158,7 @@ function model(){
 }
 function architecture(){
  return `<section id="mimari"><div class="wrap engineering"><div class="machine">${model()}</div>
- <div class="machine-copy"><div class="eyebrow">${tr('Veri mühendisliği','Data engineering')}</div><h2>${tr('Veri mimarisi','Data architecture')}</h2>
+ <div class="machine-copy"><div class="eyebrow">Kafka · Spark · Iceberg · dbt · Airflow</div><h2>${tr('Veri mimarisi','Data architecture')}</h2>
  ${choices('layers',['Bronze','Silver','Gold',tr('Panel','Dashboard')],1,tr('Veri katmanı','Data layer'))}
  <div id="layer-text" aria-live="polite"></div>
  <a href="${repo}/tree/main/panel" ${ext} class="link">${icon('github',19)}${tr('Panelin kaynak kodu','Dashboard source')}</a></div>
@@ -166,10 +166,10 @@ function architecture(){
 }
 function drawLayer(i){
  const items=[
- [tr('İBB’den gelen 15 dosya','The city’s 15 files'),tr('Toplu ulaşım için üç, trafik için on iki aylık dosya indirdim. Hepsinin birer kopyasını sakladım. Bir sayı gözüme garip geldiğinde dönüp önce oraya bakıyorum.','I kept the original three monthly files for public transport and twelve for road traffic. If a number looks off, I can check it against the original.'),'bronze.toplu_ulasim','bronze.trafik'],
- [tr('Sirkeci neden dört kez geçiyor?','Why are there four entries for Sirkeci?'),tr('Dosyada SIRKECI-1, SIRKECI-2, SIRKECI-3 ve SIRKECI-4 var. Dördü de aynı istasyonun turnikeleri. Diğer adları da tek tek eşleştirince 337 ismin 272 istasyona ait olduğunu gördüm.','The files list four groups of turnstiles, SIRKECI-1 through SIRKECI-4. I counted all four under Sirkeci. Matching the names across the network brought 337 entries down to 272 stations.'),'silver.toplu_ulasim','silver.gecisler'],
- [tr('M2’de sabah sekiz','The M2 at eight in the morning'),tr(`Hafta içi 08.00 ile 09.00 arasında M2’de ortalama ${fmt(detail.M2.s[0][8])} yolculuk var. Önce her gün için M2’de o saatte yapılan yolculukları topladım. Sonra hafta içi günlerin ortalamasını aldım.`,`On weekdays, people make an average of ${fmt(detail.M2.s[0][8])} trips on the M2 between 08:00 and 09:00. I added up trips for each line and hour, then averaged that hour across weekdays.`),'gold.hat_saatlik','gold.istasyon_saatlik'],
- [tr('Eksik kayıt nasıl fark edilir?','What if a row goes missing?'),tr('Bir hattın bütün yolculukları eksik olsa bile bu grafik çizilir. Yayından önce çalışan 17 testten biri tam da bunun için var. Tablodaki toplamı İBB’nin dosyalarındaki toplamla karşılaştırıyor.','A chart can still look fine when a line is missing. One test checks the trip total against the source. It runs alongside 16 other checks before publication.'),'dbt test','panel/site/veri']
+ [tr('Kaynaktan geldiği gibi','Exactly as published'),tr('İBB’nin yayımladığı toplu ulaşım ve trafik dosyaları bu katmanda hiç değiştirilmeden saklanıyor. Bir sonuç sorgulandığında platform her zaman ilk kayda dönebiliyor.','The city’s public transport and traffic files are stored here unchanged, so any result on the site can be traced back to the original record.'),'bronze.toplu_ulasim','bronze.trafik'],
+ [tr('Düzenlenmiş kayıtlar','Cleaned records'),tr('Aynı istasyon, geçilen turnikeye göre farklı adlarla kaydedilebiliyor. Sirkeci’nin dört ayrı girişi bu katmanda tek istasyonda birleşiyor, tekrar eden kayıtlar ayıklanıyor.','A station can appear under several names, depending on the turnstile. This layer brings the four entrances at Sirkeci together as one station and removes duplicate records.'),'silver.toplu_ulasim','silver.gecisler'],
+ [tr('Kullanıma hazır tablolar','Ready-to-use tables'),tr('Hatların, istasyonların ve köprülerin saatlik özetleri önceden hesaplanıyor. Siteyi açan biri, milyonlarca satırın yüklenmesini beklemeden aradığı cevaba ulaşıyor.','Hourly summaries for lines, stations and bridges are calculated in advance, so visitors get their answer without waiting for millions of rows to load.'),'gold.hat_saatlik','gold.istasyon_saatlik'],
+ [tr('Denetlenen yayın','Checked before release'),tr('Site, bütün testler geçtiğinde kendiliğinden yayımlanıyor. Toplamlar İBB’nin dosyalarıyla karşılaştırılıyor, tutmadığında önceki sürüm yayında kalıyor.','The site is published automatically once every test passes. Totals are compared with the city’s files, and if they don’t match, the previous version stays online.'),'dbt test','panel/site/veri']
  ][i]
  $$('.stack [data-layer]').forEach((g,j)=>g.classList.toggle('active',j===i))
  $('#layer-text').innerHTML=`<h3>${items[0]}</h3><p>${items[1]}</p><div class="tableset"><code>${items[2]}</code><code>${items[3]}</code></div>`

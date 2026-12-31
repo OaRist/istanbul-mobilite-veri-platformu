@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nasıl yapıldı? | İstanbul Mobilite Veri Platformu</title>
-  <meta name="description" content="Tech Istanbul Data Engineering Bootcamp için hazırladığım örnekte 71 milyon kaydı nasıl işlediğimi ve sonuçları nasıl denetlediğimi anlattım.">
+  <meta name="description" content="Tech Istanbul’da verdiğim Data Engineering Bootcamp’te, belediyenin resmi ulaşım verisiyle çalışan platformu nasıl kurduk: mimari, araçlar, denetimler ve yayın.">
   <link rel="canonical" href="https://istanbul.oarist.com/nasil.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:url" content="https://istanbul.oarist.com/nasil.html">
   <meta property="og:title" content="Nasıl yapıldı? | İstanbul Mobilite Veri Platformu">
-  <meta property="og:description" content="Tech Istanbul Data Engineering Bootcamp için hazırladığım örnekte 71 milyon kaydı nasıl işlediğimi ve sonuçları nasıl denetlediğimi anlattım.">
+  <meta property="og:description" content="Tech Istanbul’da verdiğim Data Engineering Bootcamp’te, belediyenin resmi ulaşım verisiyle çalışan platformu nasıl kurduk: mimari, araçlar, denetimler ve yayın.">
   <meta property="og:image" content="https://istanbul.oarist.com/assets/bogaz.webp">
   <meta property="og:image:width" content="2172">
   <meta property="og:image:height" content="724">
@@ -35,7 +35,7 @@
       <div class="wrap sub-title">
         <p class="edition"><span data-en="Tech Istanbul">Tech Istanbul</span>Data Engineering Bootcamp</p>
         <h1 data-en="How it works">Nasıl yapıldı?</h1>
-        <p class="standfirst" data-en="I grouped four entries for Sirkeci under one station. How did I check that every trip still counted?">Sirkeci’nin dört ayrı girişini tek istasyon saydım. Peki bunu yaparken bir yolculuğun bile kaybolmadığını nasıl anladım?</p>
+        <p class="standfirst" data-en="In the 40-hour course I taught at Tech Istanbul, the class and I built this platform on the city’s official transport data in four steps.">Tech Istanbul’da verdiğim 40 saatlik eğitimde, belediyenin resmi ulaşım verisiyle çalışan bu platformu katılımcılarla birlikte dört adımda kurduk.</p>
       </div>
     </section>
     <div class="ribbon">
@@ -49,9 +49,9 @@
       <section class="bolum">
         <div class="ikili">
           <div>
-            <div class="eyebrow">01 / 04</div><h2 data-en="The original files">Dosyaları topladım</h2>
-            <p data-en="İBB publishes separate monthly files for public transport and road traffic. I combined {dosya} files. Together, the rows would fill about {excel} Excel sheets.">İBB, ulaşım ve trafik verilerini her ay ayrı dosyalarda yayımlıyor. Bu çalışma için <span data-sayi="dosya"></span> dosyayı bir araya getirdim. Hepsini alt alta yazsaydım yaklaşık <span data-sayi="excel"></span> Excel sayfası dolacaktı.</p>
-            <p data-en="I kept a copy of each original file so I could repeat the calculations from the same starting point.">Dosyaların ilk halini sakladım. Hesabı baştan yapmam gerekirse aynı kayıtlardan başlayabiliyorum.</p>
+            <div class="eyebrow">01 / 04</div><h2 data-en="Collecting the data">Veriyi kaynağından aldık</h2>
+            <p data-en="The Istanbul Metropolitan Municipality publishes its public transport and traffic records as monthly files on the Open Data Portal. The platform brings {dosya} of them together in one place, enough rows to fill about {excel} Excel sheets.">İstanbul Büyükşehir Belediyesi, toplu ulaşım ve trafik kayıtlarını Açık Veri Portalı’nda aylık dosyalar halinde yayımlıyor. Platform bu dosyaların <span data-sayi="dosya"></span> tanesini kaynağından alıp tek bir yapıda birleştiriyor. Toplam kayıt, yaklaşık <span data-sayi="excel"></span> Excel sayfasını dolduracak büyüklükte.</p>
+            <p data-en="The original files are kept unchanged, so any calculation can be repeated from the same records.">Dosyaların ilk hali hiç değiştirilmeden saklanıyor. Böylece her hesap, istendiğinde aynı kayıtlardan yeniden yapılabiliyor.</p>
           </div>
           <ul class="olcum" id="ham"></ul>
         </div>
@@ -59,9 +59,9 @@
       <section class="bolum">
         <div class="ikili">
           <div>
-            <div class="eyebrow">02 / 04</div><h2 data-en="Four gates, one station">Dört giriş, tek istasyon</h2>
-            <p data-en="The station name in the data depends on which gate you use at Sirkeci. To get the total for a single hour I had to include all four.">Sirkeci’de hangi turnikeden geçtiğinize göre kayıtta istasyonun adı değişiyor. Tek bir saatin toplamını bulmak için dört satırı da hesaba katmak gerekiyor.</p>
-            <p data-en="After matching the names to their stations, I found that {yazim} labels referred to {istasyon} stations.">Turnike adlarını istasyonlarla eşleştirdiğimde <span data-sayi="yazim"></span> farklı yazımdan <span data-sayi="istasyon"></span> istasyon çıktı.</p>
+            <div class="eyebrow">02 / 04</div><h2 data-en="Cleaning the records">Kayıtları düzenledik</h2>
+            <p data-en="A station can be recorded under different names, depending on the turnstile. To see how busy it really is, those records have to be gathered under one name.">Aynı istasyon, geçilen turnikeye göre farklı adlarla kaydedilebiliyor. Bir istasyonun gerçek yoğunluğunu görebilmek için bu kayıtların tek ad altında toplanması gerekiyor.</p>
+            <p data-en="Once the names were matched, {yazim} labels came down to {istasyon} stations.">Eşleştirme tamamlandığında <span data-sayi="yazim"></span> farklı yazım <span data-sayi="istasyon"></span> istasyonda birleşti.</p>
           </div>
           <table class="donusum">
             <thead><tr><th data-en="In the files">Dosyada</th><th data-en="On the site">Panelde</th></tr></thead>
@@ -77,9 +77,9 @@
       <section class="bolum">
         <div class="ikili">
           <div>
-            <div class="eyebrow">03 / 04</div><h2 data-en="Checking the total">Toplamı kontrol ettim</h2>
-            <p data-en="We deliberately duplicated three days in the training copy to see whether our checks would catch the extra trips before publication.">Eğitimde kullandığımız kopyaya üç günün kayıtlarını bilerek iki kez koyduk. Amaç, fazla yolculuk sayan bir raporun yayımlanmasını önlemekti.</p>
-            <p data-en="One of the {test} checks compares each monthly total with the source file after duplicates are removed. Even one missing trip stops publication."><span data-sayi="test"></span> testten biri, tekrarlar çıkarıldıktan sonra her ayın toplamını kaynak dosyayla karşılaştırıyor. Bir yolculuk bile eksikse yayın duruyor.</p>
+            <div class="eyebrow">03 / 04</div><h2 data-en="Checking the results">Sonucu denetledik</h2>
+            <p data-en="A report can run without an error and still show the wrong number. To let participants see this in their own work, I deliberately entered three days twice in the training file.">Bir raporun hata vermeden çalışması, içindeki sayının doğru olduğunu göstermiyor. Katılımcılar bunu kendi çalışmalarında görsün diye eğitim dosyasına üç günün kayıtlarını bilerek iki kez koydum.</p>
+            <p data-en="The platform has to pass {test} tests before anything is published. One of them compares each monthly total with the source file and stops the release if they differ.">Platform, yayından önce <span data-sayi="test"></span> testten geçiyor. Bunlardan biri her ayın toplamını kaynak dosyayla karşılaştırıyor ve arada fark varsa yayını durduruyor.</p>
           </div>
           <dl class="hesap" id="hesap"></dl>
         </div>
@@ -87,9 +87,9 @@
       <section class="bolum">
         <div class="ikili">
           <div>
-            <div class="eyebrow">04 / 04</div><h2 data-en="Publishing the results">Sonuçları yayımladım</h2>
-            <p data-en="When you choose a line, your browser loads the figures I calculated in advance. It can skip reading millions of individual records.">Bir hat seçtiğinizde tarayıcınız milyonlarca satırı baştan toplamıyor. Saatlik ve günlük sayıları önceden hesaplayıp ayrı dosyalara yazdım.</p>
-            <p><span data-en="You can use the same files to run your own calculations.">Aynı dosyalarla kendi hesabınızı da yapabilirsiniz.</span> <a data-en="Browse the datasets ↗" href="veri.html">Veri setlerini açın ↗</a></p>
+            <div class="eyebrow">04 / 04</div><h2 data-en="Publishing the site">Siteyi yayına aldık</h2>
+            <p data-en="Hourly and daily summaries are calculated in advance, so the line you choose appears straight away. The site stays online without a server running around the clock.">Saatlik ve günlük özetler önceden hesaplandığı için, seçtiğiniz hattın bilgisi hemen karşınıza geliyor. Site, sürekli çalışan bir sunucuya ihtiyaç duymadan yayında kalıyor.</p>
+            <p><span data-en="You can download all the summaries and use them in your own work.">Özetlerin tamamını indirip kendi çalışmanızda kullanabilirsiniz.</span> <a data-en="Browse the datasets ↗" href="veri.html">Veri setlerini açın ↗</a></p>
           </div>
           <dl class="hesap" id="yayin"></dl>
         </div>
@@ -110,7 +110,7 @@
     <div class="kap">
       <section class="teknik" id="mimari">
         <h2 data-en="Data architecture">Veri mimarisi</h2>
-        <p class="giris" data-en="Data arrives through {yol} pipelines. Bronze stores the original records. Silver handles the tables that need cleaning. Gold holds summaries for the charts. The Apache Iceberg format lets DuckDB, Spark and dbt work with the same tables.">Veri platforma <span data-sayi="yol"></span> yoldan geliyor. Ham kayıtları Bronze katmanında saklıyorum. Temizlik gereken tabloları Silver’da işliyorum. Grafikler için özetleri Gold’da hazırlıyorum. Tablolar Apache Iceberg biçiminde olduğu için DuckDB, Spark ve dbt aynı verilerle çalışabiliyor.</p>
+        <p class="giris" data-en="Data arrives through {yol} pipelines and passes through three layers before it reaches the site. Bronze keeps the original records, Silver cleans them and Gold holds the summaries behind the charts. Because the tables use the Apache Iceberg format, DuckDB, Spark and dbt can all work on the same data.">Platforma <span data-sayi="yol"></span> ayrı yoldan gelen veri, üç katmandan geçerek siteye ulaşıyor. Bronze kayıtları geldiği gibi saklıyor, Silver düzenliyor, Gold ise grafiklerin okuduğu özetleri taşıyor. Tablolar Apache Iceberg biçiminde tutulduğu için DuckDB, Spark ve dbt aynı veri üzerinde birlikte çalışabiliyor.</p>
         <ul class="yollar" id="yollar"></ul>
         <button class="dugme ikinci" id="harita-ac" type="button"></button>
         <div class="mimari" id="harita"></div>
@@ -118,17 +118,17 @@
       </section>
 
       <section class="teknik" id="araclar">
-        <h2 data-en="Tools">Araçlar</h2>
+        <h2 data-en="Industry-standard tools">Sektörün kullandığı araçlar</h2>
         <table class="cizelge">
           <thead><tr><th data-en="Tool">Araç</th><th data-en="Its role">Bu platformda ne yapıyor</th><th data-en="Why I chose it">Neden seçildi</th></tr></thead>
           <tbody>
-            <tr><td>DuckDB</td><td data-en="Loads the files, runs queries and writes the files the site reads.">Dosyaları yükler, sorguları çalıştırır, panelin dosyalarını yazar.</td><td data-en="This dataset fits on one machine. A separate database server would add little.">Veri tek makineye sığıyor. Ayrı bir veritabanı sunucusu gerekmiyor.</td></tr>
-            <tr><td>Apache Iceberg, Apache Polaris</td><td data-en="Iceberg stores the tables. Polaris keeps track of their locations.">Iceberg tabloları saklar, Polaris hangi tablonun nerede olduğunu bilir.</td><td data-en="Three engines can use the same tables. Each write creates a new version, so I can roll back a bad load.">Üç ayrı motor aynı tabloda çalışabiliyor. Her yükleme yeni bir sürüm oluşturuyor. Hata olursa bir önceki sürüme dönebiliyorum.</td></tr>
-            <tr><td>dbt</td><td data-en="Each SQL file defines one cleaning or aggregation step.">Temizleme ve hesaplama adımları. Her tablo bir SQL dosyası.</td><td data-en="It works out which tables to build first and runs their tests.">Tabloların hangi sırayla kurulacağını belirler ve testleri çalıştırır.</td></tr>
+            <tr><td>DuckDB</td><td data-en="Loads the files, runs queries and writes the files the site reads.">Dosyaları yükler, sorguları çalıştırır, panelin dosyalarını yazar.</td><td data-en="It handles a dataset this size without a separate database server.">Bu büyüklükteki veriyi ayrı bir sunucuya ihtiyaç duymadan işleyebiliyor.</td></tr>
+            <tr><td>Apache Iceberg, Apache Polaris</td><td data-en="Iceberg stores the tables. Polaris keeps track of their locations.">Iceberg tabloları saklar, Polaris hangi tablonun nerede olduğunu bilir.</td><td data-en="Three engines can work on the same tables. Every load creates a new version, so a bad one can be rolled back.">Üç ayrı motor aynı tabloda çalışabiliyor. Her yükleme yeni bir sürüm oluşturduğu için gerektiğinde öncekine dönülebiliyor.</td></tr>
+            <tr><td>dbt</td><td data-en="Runs the cleaning and aggregation steps. Each table has its own SQL file.">Düzenleme ve hesaplama adımlarını yürütür. Her tablonun kendi SQL dosyası var.</td><td data-en="It works out which tables to build first and runs their tests.">Tabloların hangi sırayla kurulacağını belirler ve testleri çalıştırır.</td></tr>
             <tr><td>Apache Spark</td><td id="spark-isi"></td><td data-en="The same SQL can run on several machines if the dataset grows.">Veri büyürse aynı SQL birden çok makineye dağıtılabilir.</td></tr>
-            <tr><td>Apache Airflow</td><td data-en="Downloads, checks and cleans the files overnight, then publishes the report.">Gece dosyaları indirir, denetler, temizler ve raporu yayımlar.</td><td data-en="Retries a failed step and alerts me if it still fails. The report waits until the data is complete.">Başarısız adımı tekrar dener. Sorun çözülmezse yayını durdurup haber verir.</td></tr>
-            <tr id="akis-araci"><td>Apache Kafka, Spark Structured Streaming</td><td data-en="Reads gate events as they arrive and counts them in five-minute windows.">Turnike olaylarını geldikçe okur, beşer dakikalık pencerelerde sayar.</td><td data-en="Handles duplicates and late arrivals and can resume after an interruption.">Aynı olayı bir kez sayar ve geciken kayıtları bekler. İş kesilirse kaldığı yerden devam eder.</td></tr>
-            <tr><td data-en="Netlify and GitHub Actions">Netlify ve GitHub Actions</td><td data-en="Netlify publishes to istanbul.oarist.com. GitHub Actions publishes to GitHub Pages.">Netlify paneli istanbul.oarist.com’da, GitHub Actions ise GitHub Pages’te yayımlar.</td><td data-en="Each runs the same checks independently. If one check fails, that site keeps the previous version.">İkisi de aynı testleri ayrı ayrı çalıştırır. Bir test başarısız olursa o sitede önceki sürüm kalır.</td></tr>
+            <tr><td>Apache Airflow</td><td data-en="Downloads, checks and cleans the files overnight, then publishes the report.">Gece dosyaları indirir, denetler, temizler ve raporu yayımlar.</td><td data-en="Retries a failed step, then stops the release and sends an alert if the problem remains.">Başarısız adımı yeniden dener, sorun çözülmezse yayını durdurup haber verir.</td></tr>
+            <tr id="akis-araci"><td>Apache Kafka, Spark Structured Streaming</td><td data-en="Reads the gate events in the course’s event stream as they arrive and counts them in five-minute windows.">Eğitimdeki olay akışında turnike geçişlerini geldikçe okur, beşer dakikalık pencerelerde sayar.</td><td data-en="Counts each event once, waits for late records and picks up where it left off after an interruption.">Aynı olayı bir kez sayar, geciken kayıtları bekler ve kesintiden sonra kaldığı yerden devam eder.</td></tr>
+            <tr><td>GitHub Actions, GitHub Pages</td><td data-en="Runs the tests on every update and publishes the site at istanbul.oarist.com once they all pass.">Her güncellemede testleri çalıştırır, hepsi geçtiğinde siteyi istanbul.oarist.com adresinde yayımlar.</td><td data-en="There is no manual release step. If a test fails, the previous version stays online.">Yayın elle müdahale gerektirmez. Bir test geçmezse önceki sürüm yayında kalır.</td></tr>
           </tbody>
         </table>
       </section>
@@ -139,20 +139,20 @@
           <thead><tr><th data-en="Check">Denetim</th><th data-en="What it catches">Neyi yakalar</th><th data-en="Latest result">Son çalışmanın sonucu</th></tr></thead>
           <tbody id="denetim-satirlari"></tbody>
         </table>
-        <p class="kucuk not" data-en="We introduced three duplicate days and corrupted characters in some line names to test the checks. The original İBB files had neither issue.">Testleri sınamak için üç günü ve bazı hat adlarındaki bozuk harfleri eğitim kopyasına ekledik. İBB’nin yayımladığı dosyalarda bu hatalar yok.</p>
+        <p class="kucuk not" data-en="To put the tests to work, we added three duplicate days and some corrupted line names to the training copy. İBB’s original files had neither problem.">Testleri sınamak için eğitim kopyasına tekrar eden üç gün ve bozuk harfli hat adları ekledik. İBB’nin yayımladığı dosyalarda bu hatalar yok.</p>
       </section>
 
       <section class="teknik" id="kararlar">
-        <h2 data-en="Why I made these choices">Neden böyle hesapladım?</h2>
+        <h2 data-en="Calculation choices">Hesaplama kararları</h2>
         <table class="cizelge karar">
-          <thead><tr><th data-en="What I found">Veride görülen</th><th data-en="What I did">Karar</th></tr></thead>
+          <thead><tr><th data-en="What the data shows">Veride görülen</th><th data-en="Decision">Karar</th></tr></thead>
           <tbody>
-            <tr><td data-en="In 2024 there were 23 days with no traffic readings and five with very few.">2024'ün 23 gününde hiç trafik ölçümü yok, beş gün de neredeyse boş.</td><td data-en="I used the median to reduce the effect of missing data.">Eksik günlerin sonucu daha az etkilemesi için ortanca değeri kullandım.</td></tr>
-            <tr><td data-en="Bakırköy was listed as the district for 53% of bus trips.">Otobüs yolculuklarının yüzde 53'ünde ilçe Bakırköy yazıyor.</td><td data-en="I left out district comparisons for buses because the district field was unreliable.">İlçe bilgisine güvenemediğim için otobüs yolculuklarını ilçe bazında karşılaştırmadım.</td></tr>
-            <tr><td data-en="The school break, Ramadan and public holidays follow different patterns.">Ramazan, yarıyıl tatili ve resmi tatiller alışılmış günlere benzemiyor.</td><td data-en="I excluded them from the hourly averages and shaded the school break and Ramadan in the daily chart.">O günleri saatlik ortalamalara katmadım. Günlük grafikte yarıyıl tatilini ve Ramazan’ı ayrıca işaretledim.</td></tr>
-            <tr><td data-en="I used 26 monitoring points within a kilometre of the bridges.">Köprülere en fazla bir kilometre uzaklıktaki 26 ölçüm noktasını kullandım.</td><td data-en="Speeds reflect traffic around each bridge.">Gösterilen hız, köprünün çevresindeki trafiğe ait.</td></tr>
-            <tr><td data-en="The road traffic files had no empty or duplicate records.">Trafik dosyalarında tekrar eden ya da boş kayıt çıkmadı.</td><td data-en="I built Gold traffic summaries directly from the Bronze records.">Bu yüzden trafik özetlerini Bronze katmanındaki kayıtlardan doğrudan Gold’a aktardım.</td></tr>
-            <tr><td data-en="All records are from 2024.">Bütün kayıtlar 2024'e ait.</td><td data-en="These figures describe 2024 travel patterns. Live traffic is outside the scope of this project.">Bu verilerle 2024’teki trafik düzenini görebilirsiniz. Anlık trafik bilgisi sunmuyorum.</td></tr>
+            <tr><td data-en="In 2024 there were 23 days with no traffic readings and five with very few.">2024’ün 23 gününde trafik ölçümü bulunmuyor, beş günün kaydı da çok az.</td><td data-en="The median is used so that missing days have less effect on the result.">Eksik günlerin sonucu daha az etkilemesi için ortanca değer kullanıldı.</td></tr>
+            <tr><td data-en="The district field holds the same value for 53% of bus trips.">Otobüs yolculuklarının yüzde 53’ünde ilçe alanı aynı değeri taşıyor.</td><td data-en="District comparisons leave buses out.">Otobüsler için ilçe karşılaştırması yapılmadı.</td></tr>
+            <tr><td data-en="The school break, Ramadan and public holidays follow different patterns.">Ramazan, yarıyıl tatili ve resmi tatiller alışılmış günlere benzemiyor.</td><td data-en="They are excluded from the hourly averages. The daily chart shades the school break and Ramadan.">Bu günler saatlik ortalamalara katılmadı. Günlük grafikte yarıyıl tatili ve Ramazan ayrıca işaretlendi.</td></tr>
+            <tr><td data-en="There are 26 monitoring points within a kilometre of the bridges.">Köprülere en fazla bir kilometre uzaklıkta 26 ölçüm noktası var.</td><td data-en="Speeds reflect traffic around each bridge.">Gösterilen hız, köprünün çevresindeki trafiğe ait.</td></tr>
+            <tr><td data-en="The road traffic files had no empty or duplicate records.">Trafik dosyalarında tekrar eden ya da boş kayıt çıkmadı.</td><td data-en="Traffic summaries go straight from Bronze to Gold.">Trafik özetleri, Bronze katmanındaki kayıtlardan doğrudan Gold’a aktarıldı.</td></tr>
+            <tr><td data-en="All records are from 2024.">Bütün kayıtlar 2024’e ait.</td><td data-en="The site shows travel patterns in 2024 and does not report live traffic.">Site, 2024’teki ulaşım düzenini gösteriyor, anlık trafik bilgisi vermiyor.</td></tr>
           </tbody>
         </table>
       </section>
