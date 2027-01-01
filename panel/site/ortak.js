@@ -50,7 +50,7 @@ function header(){return `<a class="skip" href="#icerik">${tr('İçeriğe geç',
 function footer(){return `<footer><div class="wrap"><div class="topline">${logo()}
   <div><a href="https://oarist.com/" ${ext}>OaRist</a><a href="${personal}" ${ext}>LinkedIn</a><a href="${repo}" ${ext}>GitHub</a></div></div>
   <div class="foot-nav"><a href="${homeAnchor('hatlar')}">${tr('Hatlar ve istasyonlar','Lines and stations')}</a><a href="${homeAnchor('kopruler')}">${tr('Köprüler','Bridges')}</a><a href="${subURL('kesfet')}">${tr('Keşfet','Explore')}</a><a href="${subURL('veri')}">${tr('Veri setleri','Datasets')}</a><a href="${subURL('nasil')}">${tr('Nasıl yapıldı?','How it works')}</a><a href="${homeAnchor('proje')}">Tech Istanbul Data Engineering Bootcamp</a></div>
-  <div class="foot"><span>${tr('Kaynak','Source')} · <a ${ext} href="https://data.ibb.gov.tr/">${tr('İBB Açık Veri Portalı','İBB Open Data Portal')}</a> · ${tr('İBB Açık Veri Lisansı','İBB Open Data Licence')}</span><span>${tr('Tüm ölçümler 2024’e ait.','All readings are from 2024.')}</span></div>${innerPage?'<div id="aktarim" class="last-refresh"></div>':''}</div></footer>`}
+  <div class="foot"><span>${tr('Kaynak','Source')} · <a ${ext} href="https://data.ibb.gov.tr/">${tr('İBB Açık Veri Portalı','İBB Open Data Portal')}</a> · ${tr('İBB Açık Veri Lisansı','İBB Open Data Licence')}</span><span>${tr('Tüm ölçümler 2024’e ait.','All readings are from 2024.')} · <button type="button" class="cerez-ac" data-cerez-ac>${tr('Çerez tercihi','Cookie preferences')}</button></span></div>${innerPage?'<div id="aktarim" class="last-refresh"></div>':''}</div></footer>`}
 function langLinks(){
   const key=innerPage || (atlas?'atlas':location.hash==='#proje'?'proje':'city')
   $$('nav [data-section]').forEach(a=>{

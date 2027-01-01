@@ -358,3 +358,14 @@ footer a:hover{color:#91d7d2}
  .bigtime{font-size:2.1rem}#city-count{margin:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Çerez tercihi alanı (cerez.js) */
+#cerez{position:fixed;z-index:90;right:1.25rem;bottom:1.25rem;width:min(27rem,calc(100vw - 2.5rem));background:var(--deep);color:#fbf5e9;border:1px solid #ffffff33;border-radius:8px;box-shadow:0 14px 34px #03192459;padding:1.05rem 1.15rem 1.1rem;font:400 .92rem/1.45 var(--ff)}
+#cerez[hidden]{display:none}
+#cerez p{margin:0 0 .85rem}
+#cerez a{color:#91d7d2;text-decoration:underline;text-underline-offset:3px}
+#cerez .cerez-secim{display:flex;gap:.6rem}
+#cerez button{flex:1;display:block;height:auto;min-height:2.75rem;padding:.6rem .9rem;border:1px solid #fbf5e9;border-radius:6px;background:transparent;color:#fbf5e9;font:700 .95rem/1.2 var(--ff);cursor:pointer}
+#cerez button:hover,#cerez button:focus-visible{background:#fbf5e9;color:var(--deep)}
+#cerez button[aria-pressed=true]{background:#fbf5e9;color:var(--deep)}
+.cerez-ac{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:640px){#cerez{left:.75rem;right:.75rem;bottom:.75rem;width:auto;font-size:.88rem;padding:.9rem 1rem}}
